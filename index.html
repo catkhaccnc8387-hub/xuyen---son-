@@ -1,0 +1,3884 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xuyên Sơn Dịch Học Sỹ - Lập Quẻ Lục Hào</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-navy: #0B1324;
+      --bg-panel: #16213E;
+      --bg-input: #0D1528;
+      --border-navy: #263859;
+      --amber: #E67E22;
+      --amber-dark: #CA6F1E;
+      --crimson-header-1: #7B241C;
+      --crimson-header-2: #922B21;
+      --crimson-text: #A93226;
+      --crimson-line: #C0392B;
+      --crimson-row: #B03A2E;
+      --teal: #16A085;
+      --teal-dark: #138D75;
+      --paper-bg: #FFFFFF;
+      --paper-border: #BFC3C7;
+      --ink: #1F1B16;
+      --muted-ink: #5E5548;
+      --text-light: #F1F5F9;
+      --text-dim: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-navy);
+      color: var(--text-light);
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(90deg, var(--crimson-header-1) 0%, var(--crimson-header-2) 50%, var(--crimson-header-1) 100%);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      gap: 12px;
+    }
+    .menu-btn {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 240, 200, 0.25);
+      color: #FEF3C7;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .menu-btn:hover { background: rgba(0, 0, 0, 0.38); }
+    .menu-btn .menu-lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .top-title {
+      flex: 1;
+      text-align: center;
+      font-size: clamp(13px, 2.2vw, 19px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #FEF5D4;
+      text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+    .header-spacer { width: 82px; display: flex; justify-content: flex-end; }
+    .header-info-btn {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 240, 200, 0.25);
+      color: #FEF3C7;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .header-info-btn:hover { background: rgba(0, 0, 0, 0.38); }
+
+    /* Main 2-column layout */
+    .main-container {
+      width: 100%;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 5fr) minmax(360px, 7fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .header-spacer { width: auto; }
+      .menu-btn .menu-lbl { display: none; }
+    }
+
+    /* Dark Navy Panels */
+    .navy-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-navy);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--amber);
+    }
+    .panel-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(230, 126, 34, 0.18);
+      color: #FBD38D;
+      border: 1px solid rgba(230, 126, 34, 0.45);
+      white-space: nowrap;
+    }
+
+    /* Form Controls */
+    .field-group { margin-bottom: 14px; }
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid #2D4268;
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input-ctrl:focus, .select-ctrl:focus { border-color: var(--amber); }
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+      cursor: pointer;
+    }
+
+    .mini-btn {
+      background: #1F3257;
+      border: 1px solid #355082;
+      color: #FBD38D;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .mini-btn:hover { background: #2A4373; }
+
+    /* Method Tabs */
+    .method-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-navy);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .tab-pill {
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-pill:hover { background: rgba(255, 255, 255, 0.06); }
+    .tab-pill.active {
+      background: var(--amber);
+      color: #FFFFFF;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(230, 126, 34, 0.35);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-amber { background: linear-gradient(135deg, #E67E22, #CA6F1E); }
+    .btn-crimson { background: linear-gradient(135deg, #922B21, #6E1C14); }
+    .btn-teal { background: linear-gradient(135deg, #16A085, #117A65); }
+    .btn-orange-deep { background: linear-gradient(135deg, #D35400, #B94A00); }
+    .btn-indigo { background: linear-gradient(135deg, #2E86C1, #1B4F72); }
+    .btn-sub-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-sub {
+      background: #1C2E50;
+      border: 1px solid #324C7D;
+      color: #FBD38D;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-sub:hover { background: #263E6B; }
+    .btn-sub.dim { color: #CBD5E1; }
+
+    /* Coin Toss Area */
+    .method-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-navy);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+    .coins-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 6px 0;
+      perspective: 600px;
+    }
+    .coin {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #FCE39D, #D4A037 58%, #8A5E14 100%);
+      border: 3px solid #6E470B;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .coin::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      background: var(--bg-input);
+      border: 2px solid #8A5E14;
+      border-radius: 2px;
+    }
+    .coin .coin-mark {
+      position: absolute;
+      bottom: 2px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #4A2D04;
+      letter-spacing: 0.02em;
+    }
+    .coin.spinning { animation: coinFlip 0.65s ease-in-out; }
+    @keyframes coinFlip {
+      0% { transform: rotateY(0deg) translateY(0); }
+      35% { transform: rotateY(540deg) translateY(-16px); }
+      70% { transform: rotateY(900deg) translateY(-5px); }
+      100% { transform: rotateY(1080deg) translateY(0); }
+    }
+    .coin-status {
+      font-size: 12px;
+      color: #CBD5E1;
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .formula-preview {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: rgba(230, 126, 34, 0.1);
+      border: 1px dashed rgba(230, 126, 34, 0.45);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #FBD38D;
+      line-height: 1.5;
+    }
+
+    /* 6 Lines Editor */
+    .lines-editor { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .line-row {
+      display: grid;
+      grid-template-columns: 52px 54px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-navy);
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+    .line-name { font-size: 12.5px; font-weight: 800; color: #F5B041; }
+    .line-bar-mini { display: flex; justify-content: center; align-items: center; height: 16px; }
+    .dong-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #E2E8F0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .dong-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 21px;
+      height: 21px;
+      border-radius: 5px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .dong-check:checked { background: var(--amber); border-color: #F5B041; }
+    .dong-check:checked::after { content: '✓'; color: #FFFFFF; font-size: 13px; font-weight: 900; line-height: 1; }
+
+    /* Parchment Card */
+    .parchment-card {
+      background: var(--paper-bg);
+      color: var(--ink);
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+    .parchment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #D4CBB3;
+    }
+    .info-block {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .info-row { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .lh-table td.phuc-cell-hidden,
+    .lh-table tr.row-moving td.phuc-cell-hidden { background: rgba(230, 126, 34, 0.16); font-weight: 800; }
+    .lh-table td.phuc-cell-present,
+    .lh-table tr.row-moving td.phuc-cell-present { color: #A0A0A0 !important; font-weight: 400; }
+    .lh-table tr.row-moving td.phuc-cell-hidden,
+    .lh-table tr.row-moving td.phuc-cell-hidden span,
+    .lh-table tr.row-moving td.phuc-cell-present,
+    .lh-table tr.row-moving td.phuc-cell-present span {
+      color: #C82020 !important;
+      font-weight: 800 !important;
+    }
+    .lh-table td.c-red { color: var(--crimson-text); font-weight: 700; }
+    .c-red { color: var(--crimson-text); font-weight: 700; }
+    .c-el-moc { color: #196F3D; font-weight: 700; }
+    .c-el-hoa { color: #B03A2E; font-weight: 700; }
+    .c-el-tho { color: #9A7D0A; font-weight: 700; }
+    .c-el-kim { color: #5D6D7E; font-weight: 700; }
+    .c-el-thuy { color: #1F618D; font-weight: 700; }
+
+    .logo-btn {
+      flex-shrink: 0;
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      border: none;
+      background: #FFFFFF;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(20, 77, 27, 0.18);
+      transition: transform 0.15s ease;
+    }
+    .logo-btn:hover { transform: scale(1.03); }
+    .logo-btn img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+    @media (max-width: 520px) {
+      .logo-btn { width: 82px; height: 82px; }
+      .parchment-card { padding: 14px 12px; }
+    }
+
+    /* Hexagram Comparison Row */
+    .hex-compare {
+      display: grid;
+      grid-template-columns: 1fr minmax(120px, 0.9fr) 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 4px;
+      text-align: center;
+    }
+    .hex-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .hex-name {
+      font-size: clamp(14px, 1.8vw, 17px);
+      font-weight: 800;
+      color: var(--crimson-text);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      min-height: 22px;
+    }
+    .hex-tuong {
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 700;
+      color: #6B4E1B;
+      line-height: 1.35;
+      min-height: 16px;
+      max-width: 270px;
+    }
+    .hex-trigram-line {
+      font-size: 11px;
+      color: #5E5548;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .mh-three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      text-align: center;
+    }
+    .mh-hex-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      background: rgba(255, 253, 243, 0.72);
+      border: 1px solid #E2D5B8;
+    }
+    .mh-hex-label { font-weight: 800; font-size: 14px; color: #33291F; letter-spacing: 0.03em; }
+    @media (max-width: 640px) {
+      .mh-three-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .hex-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2E2822;
+    }
+    .hex-tag {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid #CBBFA3;
+      background: #F4EFE0;
+      color: #4A4035;
+    }
+    .hex-tag.xung { background: #FDEDEC; border-color: #E6B0AA; color: #922B21; }
+    .hex-tag.hop { background: #EAFAF1; border-color: #A9DFBF; color: #196F3D; }
+
+    .center-status {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+    .status-badge.phan {
+      background: #FDEDEC;
+      color: #A93226;
+      border: 1.5px solid #C0392B;
+    }
+    .status-badge.phuc {
+      background: #FEF5E7;
+      color: #B9770E;
+      border: 1.5px solid #D68910;
+    }
+    .status-badge.mixed {
+      background: #F4ECF7;
+      color: #6C3483;
+      border: 1.5px solid #8E44AD;
+    }
+    .status-neutral {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #7D7263;
+    }
+    .status-arrow { font-size: 20px; font-weight: 700; line-height: 1; color: #8B7D6B; }
+    .status-muted-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7D7263;
+    }
+    .info-i-btn {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid #9A8D7A;
+      background: #F7F2E4;
+      color: #5E5548;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .info-i-btn:hover { background: #E6DFC8; color: #1F1B16; }
+
+    /* 6-Line Table */
+    .table-wrap { overflow-x: auto; width: 100%; }
+    .lh-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .lh-table th {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #261E16;
+      padding: 6px 3px;
+      border-top: 1.5px solid #C9BFA7;
+      border-bottom: 1.5px solid #C9BFA7;
+      background: rgba(217, 207, 184, 0.3);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .lh-table td {
+      padding: 6.5px 3px;
+      border-bottom: 1px solid #E8DFCB;
+      text-align: center;
+      white-space: nowrap;
+      color: #14100C;
+      font-weight: 600;
+    }
+    .lh-table tr.row-moving {
+      background: rgba(192, 57, 43, 0.06);
+    }
+    .lh-table tr.row-moving td { color: #A02E22; font-weight: 800; }
+    .lh-table tr.row-the td.cell-tu { color: #A02E22; font-weight: 800; }
+    .lh-table tr.row-the:not(.row-moving) { background: rgba(176, 58, 46, 0.035); }
+    .mini-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 3px;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+    .mini-tag.pn { background: #FDEDEC; color: #A93226; border: 1px solid #E6B0AA; }
+    .mini-tag.phuc { background: #FEF5E7; color: #9C640C; border: 1px solid #F5CBA7; }
+
+    /* Moving Line Transformation Notes */
+    .moving-summary {
+      margin-top: 8px;
+      padding: 7px 10px;
+      background: #F9F4E5;
+      border-left: 3px solid var(--crimson-line);
+      border-radius: 4px;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #2B221A;
+      line-height: 1.5;
+    }
+    .moving-summary strong { font-weight: 800; color: #14100C; }
+
+    /* Than Sat */
+    .thansat-section {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1.5px solid #D4CBB3;
+    }
+    .thansat-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .thansat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3px 10px;
+      font-size: 12.2px;
+      font-weight: 600;
+      line-height: 1.42;
+    }
+    @media (max-width: 600px) {
+      .thansat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .ts-item { color: #2C2620; }
+    .ts-item.hit { color: var(--crimson-text); font-weight: 800; }
+    .ts-item.ts-wide { grid-column: span 2; }
+
+    .paper-footer {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #E5DCC4;
+      text-align: center;
+      font-size: 11.8px;
+      color: #52483C;
+      font-weight: 600;
+    }
+
+    .tip-line {
+      text-align: center;
+      font-size: 11.5px;
+      font-style: italic;
+      color: var(--text-dim);
+      margin: 12px 0;
+    }
+    .actions-stack { display: flex; flex-direction: column; gap: 10px; }
+    .empty-result-state {
+      background: var(--bg-input);
+      border: 1.5px dashed var(--border-navy);
+      border-radius: 12px;
+      padding: 64px 24px;
+      text-align: center;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 280px;
+    }
+    .empty-result-icon { font-size: 40px; line-height: 1; opacity: 0.85; }
+    .empty-result-title { font-size: 16px; font-weight: 700; color: #E2E8F0; }
+    .empty-result-desc { font-size: 13px; line-height: 1.55; max-width: 380px; }
+
+    /* Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+    }
+    .drawer-overlay.open { display: block; }
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+    }
+    .drawer-panel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 420px;
+      background: #111C33;
+      border-right: 1px solid var(--border-navy);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 10px 0 35px rgba(0, 0, 0, 0.6);
+    }
+    .drawer-head {
+      background: linear-gradient(90deg, var(--crimson-header-1), var(--crimson-header-2));
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h2 { font-size: 14px; font-weight: 800; color: #FEF5D4; text-transform: uppercase; letter-spacing: 0.04em; }
+    .drawer-close {
+      background: rgba(0, 0, 0, 0.25);
+      border: none;
+      color: #FEF5D4;
+      font-size: 18px;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #0C1528;
+      border-bottom: 1px solid var(--border-navy);
+    }
+    .dtab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #94A3B8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 11px 6px;
+      cursor: pointer;
+    }
+    .dtab-btn.active { color: #FBD38D; border-bottom-color: var(--amber); background: rgba(230, 126, 34, 0.08); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 12.5px; }
+    .dcard {
+      background: #0C1528;
+      border: 1px solid var(--border-navy);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .dcard h3 { font-size: 12px; font-weight: 800; color: #F5B041; text-transform: uppercase; margin-bottom: 8px; }
+    .history-item {
+      background: #16213E;
+      border: 1px solid var(--border-navy);
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .history-item:hover { border-color: var(--amber); }
+    .history-load { background: none; border: none; color: inherit; text-align: left; cursor: pointer; flex: 1; font-family: inherit; }
+    .history-del { background: none; border: none; color: #F87171; cursor: pointer; font-size: 14px; padding: 0 4px; }
+    .testcase-btn {
+      width: 100%;
+      text-align: left;
+      background: #16213E;
+      border: 1px solid #2C4169;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      line-height: 1.4;
+      transition: border-color 0.15s ease;
+    }
+    .testcase-btn:hover { border-color: var(--amber); background: #1C2B4D; }
+    .testcase-exp { display: block; font-size: 11px; color: #FBD38D; font-weight: 700; margin-top: 2px; }
+    .logo-preview-row { display: flex; align-items: center; gap: 12px; }
+    .logo-preview-circle { width: 72px; height: 72px; border-radius: 50%; background: #FFF; overflow: hidden; flex-shrink: 0; border: 1px solid #2E5E24; }
+    .logo-preview-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .opt-label { display: flex; align-items: flex-start; gap: 8px; color: #CBD5E1; font-size: 12px; cursor: pointer; margin-bottom: 6px; line-height: 1.4; }
+    .opt-label input { margin-top: 2px; accent-color: var(--amber); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #1E293B;
+      color: #FEF3C7;
+      border: 1px solid rgba(230, 126, 34, 0.65);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 80;
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+
+/* ==================================
+   XUYEN SON - MOBILE RESPONSIVE
+   ================================== */
+
+@media (max-width: 600px) {
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .top-header {
+    padding: 9px 8px;
+    gap: 6px;
+  }
+
+  .top-title {
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  .header-spacer {
+    width: auto;
+  }
+
+  .header-info-btn {
+    font-size: 10px;
+    padding: 6px 7px;
+  }
+
+  .main-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px;
+  }
+
+  .main-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .main-grid > *,
+  .navy-panel {
+    min-width: 0;
+  }
+
+  .navy-panel {
+    padding: 12px;
+  }
+
+  .panel-title {
+    font-size: 14px;
+  }
+
+  .method-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .tab-pill {
+    font-size: 11px;
+    padding: 8px 3px;
+    gap: 3px;
+  }
+
+  .line-row {
+    grid-template-columns: 42px 40px minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 7px 6px;
+  }
+
+  .dong-label {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .hex-compare {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .parchment-card {
+    padding: 12px 10px 8px;
+  }
+
+  .parchment-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-sub-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  img, canvas, svg {
+    max-width: 100%;
+  }
+
+  input, select, textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+
+
+    /* Result sheet: clean white/grey layout inspired by the reference image */
+    .parchment-card {
+      background: #FFFFFF;
+      color: #111111;
+      border: 2px solid #BFC3C7;
+      border-radius: 8px;
+      box-shadow: none;
+      padding: 16px 18px 10px;
+    }
+    .parchment-top { border-bottom: 2px solid #888888; }
+    .info-block { color: #111111; font-size: 14px; font-weight: 600; line-height: 1.6; }
+    .hex-compare { border-bottom: 1px solid #A6A6A6; }
+    .hex-name { color: #C82020; }
+    .hex-tuong, .hex-trigram-line { color: #666666; }
+    .lh-table { font-size: 13px; }
+    .lh-table th {
+      color: #111111;
+      background: #FFFFFF;
+      border-top: 1px solid #999999;
+      border-bottom: 1px solid #999999;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 7px 3px;
+    }
+    .lh-table td {
+      color: #111111;
+      border-bottom: 1px solid #C7C7C7;
+      font-weight: 700;
+      padding: 7px 3px;
+    }
+    .lh-table tr.row-moving { background: #FFFFFF; }
+    .lh-table td.phuc-cell-hidden,
+    .lh-table tr.row-moving td.phuc-cell-hidden { background: #FFF8EB; }
+    .paper-footer {
+      color: #666666;
+      border-top: 1px solid #AAAAAA;
+    }
+    .logo-btn {
+      border: 5px solid #A71919;
+      box-shadow: 0 2px 8px rgba(0,0,0,.22);
+    }
+    #parchmentCard { user-select: text; }
+    #parchmentCard img, #parchmentCard svg { -webkit-user-drag: none; }
+
+    /* Reference palette: black text, red headings, blue hexagram strokes */
+    #parchmentCard,
+    #parchmentCard .info-block,
+    #parchmentCard .lh-table th,
+    #parchmentCard .lh-table td { color: #111111; }
+    #parchmentCard .lh-table tr.row-moving td {
+      color: #D61F1F;
+      font-weight: 700;
+    }
+    #parchmentCard .lh-table tr.row-moving td.col-main-bold {
+      font-weight: 800;
+    }
+    #parchmentCard .lh-table th:nth-child(6),
+    #parchmentCard .lh-table td:nth-child(6) {
+      border-right: 1.5px solid #888888;
+      padding-right: 6px;
+    }
+    #parchmentCard .lh-table th:nth-child(7),
+    #parchmentCard .lh-table td:nth-child(7) {
+      padding-left: 6px;
+    }
+    #parchmentCard .lh-table th:nth-child(12),
+    #parchmentCard .lh-table td:nth-child(12) {
+      border-right: 1px solid #C7C7C7;
+      padding-right: 6px;
+    }
+    #parchmentCard .lh-table th:nth-child(13),
+    #parchmentCard .lh-table td:nth-child(13) {
+      padding-left: 6px;
+    }
+    #parchmentCard .lh-table td.cell-bar svg {
+      display: block;
+      margin: 0 auto;
+    }
+    #parchmentCard .hex-name { color: #C82020; }
+    #parchmentCard .hex-tuong,
+    #parchmentCard .hex-trigram-line { color: #666666; }
+
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-header">
+    <button id="openDrawerBtn" class="menu-btn" type="button" aria-label="Mở menu">
+      <span>≡</span><span class="menu-lbl">Menu</span>
+    </button>
+    <h1 class="top-title">XUYÊN SƠN DỊCH HỌC SỸ - LẬP QUẺ LỤC HÀO</h1>
+    <div class="header-spacer">
+      <button id="openTheoryBtn" class="header-info-btn" type="button">Lý thuyết</button>
+    </div>
+  </header>
+
+  <!-- MAIN 2-COLUMN LAYOUT -->
+  <main class="main-container">
+    <div class="main-grid">
+
+      <!-- LEFT PANEL: THÔNG TIN LẬP QUẺ -->
+      <section class="navy-panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span>📅</span> Thông Tin Lập Quẻ</h2>
+          <span class="panel-badge">Chuẩn Nạp Giáp</span>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label for="inputDatetime" class="field-label">Thời gian gieo quẻ (Dương lịch)</label>
+            <button id="btnNow" type="button" class="mini-btn">Hiện tại</button>
+          </div>
+          <input id="inputDatetime" type="datetime-local" class="input-ctrl" />
+        </div>
+
+        <div class="field-group">
+          <label for="inputQuestion" class="field-label" style="display:block;margin-bottom:6px;">Nội dung câu hỏi (Việc cần xem)</label>
+          <input id="inputQuestion" type="text" class="input-ctrl" placeholder="Ví dụ: xem công việc, tình duyên..." />
+        </div>
+
+        <!-- 6 Method Tabs (2x3 grid) -->
+        <div class="method-tabs" role="tablist">
+          <button type="button" class="tab-pill active" data-tab="coin">⚪ Gieo Xu</button>
+          <button type="button" class="tab-pill" data-tab="seri">💵 Seri Tiền</button>
+          <button type="button" class="tab-pill" data-tab="number">🔢 Chọn Số</button>
+          <button type="button" class="tab-pill" data-tab="maihua">☯ Mai Hoa</button>
+          <button type="button" class="tab-pill" data-tab="phone">📱 SĐT</button>
+          <button type="button" class="tab-pill" data-tab="name">✍️ Họ &amp; Tên</button>
+        </div>
+
+        <!-- Tab: Gieo Xu -->
+        <div id="tab-coin" class="tab-panel">
+          <button id="btnTossOne" type="button" class="btn btn-amber">🎲 <span id="tossBtnLabel">GIEO XU (THỦ CÔNG)</span></button>
+          <div class="btn-sub-row">
+            <button id="btnTossAll" type="button" class="btn-sub">⚡ Gieo nhanh cả 6 hào</button>
+            <button id="btnResetCoins" type="button" class="btn-sub dim">↺ Đặt lại</button>
+          </div>
+          <div class="method-box">
+            <div class="coins-row">
+              <div id="coin1" class="coin"><span class="coin-mark">Sấp</span></div>
+              <div id="coin2" class="coin"><span class="coin-mark">Ngửa</span></div>
+              <div id="coin3" class="coin"><span class="coin-mark">Ngửa</span></div>
+            </div>
+            <div id="coinStatus" class="coin-status">
+              Quy ước: <strong>Sấp = 3, Ngửa = 2</strong> (9 Lão Dương, 8 Thiếu Âm, 7 Thiếu Dương, 6 Lão Âm).<br />
+              Sẵn sàng gieo <strong style="color:#F5B041;">Hào 1</strong> (0/6 hào).
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Seri Tiền -->
+        <div id="tab-seri" class="tab-panel hidden">
+          <div class="method-box" style="margin-top:0;">
+            <label for="inputSeri" class="field-label" style="display:block;margin-bottom:6px;color:#FBD38D;">Nhập dãy số seri tiền (vd: 8 chữ số)</label>
+            <input id="inputSeri" type="text" inputmode="numeric" class="input-ctrl" placeholder="Ví dụ: 12345678" />
+            <label class="opt-label" style="margin-top:10px;margin-bottom:0;">
+              <input id="seriAddHour" type="checkbox" />
+              <span>Cộng thêm Chi giờ (Tý=1..Hợi=12) vào tổng tính Hào động</span>
+            </label>
+            <div id="seriBreakdown" class="formula-preview">Nhập ít nhất 2 chữ số để xem công thức tách Thượng / Hạ / Hào động.</div>
+            <button id="btnApplySeri" type="button" class="btn btn-amber" style="margin-top:10px;padding:10px;font-size:13px;">Áp dụng Seri Tiền</button>
+          </div>
+        </div>
+
+        <!-- Tab: Chọn Số -->
+        <div id="tab-number" class="tab-panel hidden">
+          <div class="method-box" style="margin-top:0;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              <div>
+                <label for="inputNum1" class="field-label" style="font-size:11.5px;color:#FBD38D;display:block;margin-bottom:4px;">Số 1 (Thượng)</label>
+                <input id="inputNum1" type="number" min="0" class="input-ctrl" placeholder="vd: 2" style="padding:8px;" />
+              </div>
+              <div>
+                <label for="inputNum2" class="field-label" style="font-size:11.5px;color:#FBD38D;display:block;margin-bottom:4px;">Số 2 (Hạ)</label>
+                <input id="inputNum2" type="number" min="0" class="input-ctrl" placeholder="vd: 7" style="padding:8px;" />
+              </div>
+              <div>
+                <label for="inputNum3" class="field-label" style="font-size:11.5px;display:block;margin-bottom:4px;">Số 3 (Động)</label>
+                <input id="inputNum3" type="number" min="0" class="input-ctrl" placeholder="Tùy chọn" style="padding:8px;" />
+              </div>
+            </div>
+            <label class="opt-label" style="margin-top:10px;margin-bottom:0;">
+              <input id="numAddHour" type="checkbox" checked />
+              <span>Cộng Chi giờ vào Hào động khi để trống Số 3</span>
+            </label>
+            <div id="numBreakdown" class="formula-preview">Quy ước Tiên Thiên: 1 Càn, 2 Đoài, 3 Ly, 4 Chấn, 5 Tốn, 6 Khảm, 7 Cấn, 8/0 Khôn.</div>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button id="btnRandomNum" type="button" class="btn-sub">🎲 Ngẫu nhiên</button>
+              <button id="btnApplyNum" type="button" class="btn btn-amber" style="padding:10px;font-size:13px;flex:1;">Áp dụng Chọn Số</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Mai Hoa -->
+        <div id="tab-maihua" class="tab-panel hidden">
+          <div class="method-box" style="margin-top:0;line-height:1.7;">
+            <strong style="color:#FBD38D;">LẬP QUẺ MAI HOA THEO THỜI GIAN</strong>
+            <div style="font-size:12px;margin-top:6px;">Tự lấy Năm, Tháng, Ngày âm lịch và Chi giờ từ thời điểm đã chọn.</div>
+            <div id="mhTabTimePreview" class="formula-preview" style="margin-top:8px;">Đang lấy thông tin Năm / Tháng / Ngày / Giờ...</div>
+            <button id="btnCastMaiHua" type="button" class="btn btn-amber" style="margin-top:10px;">☯ LẬP QUẺ MAI HOA</button>
+          </div>
+        </div>
+
+        <!-- Tab: Số điện thoại (10 số) -->
+        <div id="tab-phone" class="tab-panel hidden">
+          <div class="method-box" style="margin-top:0;">
+            <label for="inputPhone" class="field-label" style="display:block;margin-bottom:6px;color:#FBD38D;">Nhập số điện thoại (10 chữ số)</label>
+            <input id="inputPhone" type="tel" inputmode="numeric" maxlength="16" class="input-ctrl" placeholder="Ví dụ: 0912345678" />
+            <label for="phoneSplit" class="field-label" style="display:block;margin:10px 0 5px;font-size:12px;">Cách chia Thượng / Hạ quái</label>
+            <select id="phoneSplit" class="select-ctrl" style="padding:8px 10px;font-size:12.5px;">
+              <option value="5-5" selected>5 số đầu (Thượng) / 5 số cuối (Hạ)</option>
+              <option value="4-6">4 số đầu (Thượng) / 6 số cuối (Hạ)</option>
+              <option value="6-4">6 số đầu (Thượng) / 4 số cuối (Hạ)</option>
+              <option value="5-5-rev">5 số cuối (Thượng) / 5 số đầu (Hạ)</option>
+            </select>
+            <label class="opt-label" style="margin-top:10px;margin-bottom:0;">
+              <input id="phoneAddHour" type="checkbox" />
+              <span>Cộng thêm Chi giờ (Tý=1..Hợi=12) vào tổng tính Hào động</span>
+            </label>
+            <div id="phoneBreakdown" class="formula-preview">Nhập đủ 10 chữ số điện thoại để xem công thức tách Thượng / Hạ / Hào động.</div>
+            <button id="btnApplyPhone" type="button" class="btn btn-amber" style="margin-top:10px;padding:10px;font-size:13px;">📱 Áp dụng SĐT 10 số</button>
+          </div>
+        </div>
+
+        <!-- Tab: Họ và Tên -->
+        <div id="tab-name" class="tab-panel hidden">
+          <div class="method-box" style="margin-top:0;">
+            <label for="inputFullName" class="field-label" style="display:block;margin-bottom:6px;color:#FBD38D;">Nhập Họ và Tên (có dấu hoặc không dấu)</label>
+            <input id="inputFullName" type="text" class="input-ctrl" placeholder="Ví dụ: Trần Nguyễn Hoàng Nam hoặc Phạm Văn A" />
+            <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;">
+              <div>
+                <label for="nameSplit" class="field-label" style="display:block;margin-bottom:4px;font-size:12px;">Cách chia tiếng (Thượng / Hạ quái)</label>
+                <select id="nameSplit" class="select-ctrl" style="padding:8px 10px;font-size:12.5px;">
+                  <option value="half" selected>Chia đôi số tiếng (lẻ: Thượng ít hơn Hạ 1 tiếng)</option>
+                  <option value="ho-vs-rest">Họ (tiếng đầu) = Thượng / Đệm + Tên = Hạ</option>
+                  <option value="rest-vs-ten">Họ + Đệm = Thượng / Tên (tiếng cuối) = Hạ</option>
+                </select>
+              </div>
+              <div>
+                <label for="nameMode" class="field-label" style="display:block;margin-bottom:4px;font-size:12px;">Cách tính số cho Thượng / Hạ</label>
+                <select id="nameMode" class="select-ctrl" style="padding:8px 10px;font-size:12.5px;">
+                  <option value="count" selected>Đếm số ký tự (không tính dấu cách) — chuẩn</option>
+                  <option value="pythagorean">Thần số học (A–I: 1–9, J–R: 1–9, S–Z: 1–8)</option>
+                  <option value="alpha">Bảng chữ cái Latin (A=1 … Z=26)</option>
+                </select>
+              </div>
+            </div>
+            <label class="opt-label" style="margin-top:10px;margin-bottom:0;">
+              <input id="nameAddHour" type="checkbox" />
+              <span>Cộng thêm Chi giờ (Tý=1..Hợi=12) vào tổng tính Hào động</span>
+            </label>
+            <div id="nameBreakdown" class="formula-preview">Nhập tối thiểu 2 tiếng (ví dụ: Trần Nguyễn Hoàng Nam hoặc Phạm Văn A) để đếm số tiếng và số ký tự lập quẻ.</div>
+            <button id="btnApplyName" type="button" class="btn btn-amber" style="margin-top:10px;padding:10px;font-size:13px;">✍️ Áp dụng Họ &amp; Tên</button>
+          </div>
+        </div>
+
+        <!-- 6 Lines Editor (Hào 6 down to Hào 1) -->
+        <div id="linesEditor" class="lines-editor"></div>
+
+        <button id="btnCastHex" type="button" class="btn btn-crimson">✨ LẬP QUẺ</button>
+      </section>
+
+      <!-- RIGHT PANEL: KẾT QUẢ QUẺ -->
+      <section class="navy-panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span>📊</span> Kết Quả Quẻ</h2>
+          <span id="methodBadge" class="panel-badge">Chờ lập quẻ</span>
+        </div>
+
+        <!-- WAITING SCREEN (HIỂN THỊ KHI CHƯA LẬP QUẺ) -->
+        <div id="emptyResultState" class="empty-result-state">
+          <div class="empty-result-icon">☯</div>
+          <div class="empty-result-title">Chưa có quẻ nào được lập</div>
+          <div class="empty-result-desc">
+            Chọn phương pháp lập quẻ ở cột bên trái (Gieo xu, Seri tiền, Chọn số, Mai Hoa, SĐT, Họ &amp; Tên) hoặc chỉnh 6 hào rồi bấm <strong>LẬP QUẺ</strong> để hiển thị kết quả.
+          </div>
+        </div>
+
+        <!-- RESULT CARD (ẨN CHO ĐẾN KHI LẬP QUẺ) -->
+        <div id="parchmentCard" class="parchment-card hidden">
+          <div class="parchment-top">
+            <div class="info-block">
+              <div class="info-row">
+                <span><strong>Ngày giờ:</strong> <span id="outSolar">-</span></span>
+                <span style="color:#443C32;">(Âm lịch: <span id="outLunar">-</span>)</span>
+              </div>
+              <div><strong>Phương pháp:</strong> <span id="outMethod">Lục hào</span></div>
+              <div id="outQuestionWrap" class="hidden">
+                <strong class="c-red">Câu hỏi:</strong> <em id="outQuestion" style="font-weight:700;"></em>
+              </div>
+              <div class="info-row">
+                <span><strong>Tiết khí:</strong> <span id="outTietKhi">-</span></span>
+                <span><strong>Tuần Không:</strong> <span id="outTuanKhong" class="c-red">-</span></span>
+              </div>
+              <div class="info-row">
+                <span><strong>Nhật Thần:</strong> <span id="outNhatThan">-</span></span>
+                <span><strong style="color:#C82020;">Nguyệt Lệnh:</strong> <span id="outNguyetLenh">-</span></span>
+              </div>
+              <div class="info-row" style="font-size:13px;color:#2C241E;font-weight:600;">
+                <span><strong>Năm:</strong> <span id="outNam">-</span></span>
+                <span><strong>Giờ:</strong> <span id="outGio">-</span></span>
+              </div>
+            </div>
+            <button id="logoBtn" class="logo-btn" type="button" title="Bấm để mở mục tải logo tròn riêng của bạn"></button>
+          </div>
+
+          <!-- Hexagram Visual Comparison Row -->
+          <div class="hex-compare">
+            <div class="hex-col">
+              <div id="mainHexName" class="hex-name">-</div>
+              <div id="mainHexTuong" class="hex-tuong"></div>
+              <div id="mainHexSvg"></div>
+              <div id="mainHexMeta" class="hex-meta"></div>
+              <div id="mainHexTrigram" class="hex-trigram-line"></div>
+            </div>
+
+            <div id="centerStatus" class="center-status"></div>
+
+            <div class="hex-col" id="changedHexCol">
+              <div id="changedHexName" class="hex-name">-</div>
+              <div id="changedHexTuong" class="hex-tuong"></div>
+              <div id="changedHexSvg"></div>
+              <div id="changedHexMeta" class="hex-meta"></div>
+              <div id="changedHexTrigram" class="hex-trigram-line"></div>
+            </div>
+          </div>
+
+          <!-- Mai Hoa result: 3 hexagrams -->
+          <div id="maiHuaResult" class="hidden" style="margin:14px 0;padding:14px;border:1px solid #D8CBAE;border-radius:10px;background:rgba(255,255,255,.35);color:#33291F;">
+            <div class="mh-three-grid">
+              <div class="mh-hex-box">
+                <div class="mh-hex-label">QUẺ CHỦ</div>
+                <div id="mhMainName" class="hex-name"></div>
+                <div id="mhMainTuong" class="hex-tuong"></div>
+                <div id="mhMainSvg"></div>
+                <div id="mhMainPalace" class="hex-meta"></div>
+                <div id="mhMainMeta" class="hex-trigram-line"></div>
+              </div>
+              <div class="mh-hex-box">
+                <div class="mh-hex-label">QUẺ HỖ</div>
+                <div id="mhNuclearName" class="hex-name"></div>
+                <div id="mhNuclearTuong" class="hex-tuong"></div>
+                <div id="mhNuclearSvg"></div>
+                <div id="mhNuclearPalace" class="hex-meta"></div>
+                <div id="mhNuclearMeta" class="hex-trigram-line"></div>
+              </div>
+              <div class="mh-hex-box">
+                <div class="mh-hex-label">QUẺ BIẾN</div>
+                <div id="mhChangedName" class="hex-name"></div>
+                <div id="mhChangedTuong" class="hex-tuong"></div>
+                <div id="mhChangedSvg"></div>
+                <div id="mhChangedPalace" class="hex-meta"></div>
+                <div id="mhChangedMeta" class="hex-trigram-line"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6-Line Table -->
+          <div class="table-wrap">
+            <table class="lh-table">
+              <thead>
+                <tr>
+                  <th>Hào</th>
+                  <th>T/Ư</th>
+                  <th>Lục Thân</th>
+                  <th>Can Chi</th>
+                  <th>Phục thần</th>
+                  <th>TK</th>
+                  <th>Lục Thân</th>
+                  <th>Can Chi</th>
+                  <th>TK</th>
+                  <th>Lục Thú</th>
+                  <th>T/Ư</th>
+                  <th>Hào</th>
+                  <th>TS Ngày</th>
+                  <th>TS Tháng</th>
+                </tr>
+              </thead>
+              <tbody id="lhTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="movingSummary" class="moving-summary hidden"></div>
+
+          <!-- 18 Thần Sát -->
+          <div class="thansat-section">
+            <div class="thansat-title">THẦN SÁT</div>
+            <div id="thanSatGrid" class="thansat-grid"></div>
+          </div>
+
+          <div class="paper-footer">
+            Xuyên Sơn Dịch Học Sỹ • Kinh Dịch - Tử Vi - Năng Lượng Số • Zalo: 0933.155.541
+          </div>
+        </div>
+
+        <div id="resultActions" class="hidden">
+          <p class="tip-line">
+            💡 Bấm <strong>"SAO CHÉP ẢNH"</strong>, <strong>"SAO CHÉP VĂN BẢN"</strong> hoặc <strong>"TẢI ẢNH"</strong> để xuất ảnh PNG 2x hoặc copy nhanh nội dung chữ của quẻ.
+          </p>
+
+          <div class="actions-stack">
+            <button id="btnCopyImage" type="button" class="btn btn-orange-deep">🖼️ SAO CHÉP ẢNH</button>
+            <button id="btnCopyText" type="button" class="btn btn-indigo">📋 SAO CHÉP VĂN BẢN</button>
+            <button id="btnDownloadImage" type="button" class="btn btn-teal">⬇️ TẢI ẢNH</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- SLIDE-OUT DRAWER MENU -->
+  <div id="drawerOverlay" class="drawer-overlay" aria-hidden="true">
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <h2>Xuyên Sơn • Tiện ích</h2>
+        <button id="closeDrawerBtn" class="drawer-close" type="button">✕</button>
+      </div>
+      <div class="drawer-tabs">
+        <button type="button" class="dtab-btn active" data-dtab="history">Lịch sử quẻ</button>
+        <button type="button" class="dtab-btn" data-dtab="settings">Cài đặt & Logo</button>
+        <button type="button" class="dtab-btn" data-dtab="theory">Lý thuyết & Test</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Drawer Tab 1: History -->
+        <div id="dtab-history">
+          <div class="dcard">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;">Lịch sử đã lưu (<span id="historyCount">0</span>)</h3>
+              <button id="btnClearHistory" type="button" style="background:none;border:none;color:#F87171;font-size:11.5px;font-weight:700;cursor:pointer;">Xóa tất cả</button>
+            </div>
+            <div id="historyList"></div>
+          </div>
+        </div>
+
+        <!-- Drawer Tab 2: Settings & Logo -->
+        <div id="dtab-settings" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="dcard">
+            <h3>Logo tròn thương hiệu</h3>
+            <div class="logo-preview-row">
+              <div id="drawerLogoPreview" class="logo-preview-circle"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;">
+                <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
+                <button id="btnUploadLogo" type="button" class="btn-sub" style="background:#196F3D;border-color:#229954;color:#FFF;">Tải ảnh logo tròn của bạn</button>
+                <button id="btnRestoreLogo" type="button" class="btn-sub dim">Khôi phục Logo SVG mặc định</button>
+              </div>
+            </div>
+            <p style="font-size:11px;color:#94A3B8;margin-top:8px;line-height:1.45;">
+              Ảnh tải lên sẽ tự cắt vuông ở tâm thành hình tròn, lưu trong trình duyệt và in sắc nét khi xuất PNG.
+            </p>
+          </div>
+
+          <div class="dcard">
+            <h3>Quy tắc Phản Ngâm / Phục Ngâm</h3>
+            <p style="color:#CBD5E1;line-height:1.5;">
+              Cố định theo chuẩn <strong>Nạp Giáp Lục Hào</strong> (Dã Hạc / Tăng San Bốc Dịch / Vương Hổ Ứng): Phản Ngâm khi 3 chi Lục Xung (<strong>Khôn ↔ Tốn</strong>), Phục Ngâm khi 3 chi trùng hệt và có hào động (<strong>Càn ↔ Chấn</strong>). Không dùng đối cung Hậu Thiên hay Thác Quái Tiên Thiên.
+            </p>
+          </div>
+
+          <div class="dcard">
+            <h3>Vòng Trường Sinh của Thổ</h3>
+            <p style="color:#CBD5E1;line-height:1.5;">
+              Cố định theo <strong>Thủy Thổ đồng cung</strong> (Trường Sinh tại <strong>Thân</strong>, Đế Vượng tại <strong>Tý</strong>, Mộ tại <strong>Thìn</strong>, Tuyệt tại <strong>Tỵ</strong> — chuẩn Tăng San Bốc Dịch). Không cần chọn thủ công.
+            </p>
+          </div>
+
+          <div class="dcard">
+            <h3>Quy tắc giờ Tý</h3>
+            <p style="color:#CBD5E1;line-height:1.5;">
+              Cố định đổi ngày từ 23:00 (Tý sớm / Dạ Tý). Không cần chọn thủ công.
+            </p>
+          </div>
+        </div>
+
+        <!-- Drawer Tab 3: Theory & Quick Test Cases -->
+        <div id="dtab-theory" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="dcard">
+            <h3>Chuẩn Phản Ngâm & Phục Ngâm Nạp Giáp</h3>
+            <p style="font-size:12px;color:#CBD5E1;line-height:1.55;margin-bottom:8px;">
+              Theo <strong>Tăng San Bốc Dịch</strong> &amp; <strong>Vương Hổ Ứng</strong>, Phản Ngâm / Phục Ngâm cấp độ quái đơn phải căn cứ vào <strong>Địa Chi Nạp Giáp</strong> của cả 3 hào cùng vị trí:
+            </p>
+            <ul style="font-size:11.8px;color:#E2E8F0;line-height:1.6;padding-left:16px;margin-bottom:8px;">
+              <li><strong style="color:#F5B041;">Phản Ngâm (3 chi Lục Xung):</strong> Chỉ xảy ra khi <strong>Khôn ↔ Tốn</strong> cùng ở Nội hoặc cùng ở Ngoại.</li>
+              <li><strong style="color:#F5B041;">Phục Ngâm (3 chi trùng hệt):</strong> Chỉ xảy ra khi <strong>Càn ↔ Chấn</strong> cùng ở Nội hoặc cùng ở Ngoại (và có hào động).</li>
+              <li>Trường hợp <strong>Trạch Sơn Hàm → Trạch Địa Tụy</strong> (Nội Cấn → Khôn: <em>Thìn–Mùi, Ngọ–Tỵ, Thân–Mão</em>) <strong>không có cặp chi Lục Xung nào</strong>, nên hoàn toàn <strong>không phải Nội Quái Phản Ngâm</strong> (một số trang khác bị nhầm do lấy đối cung Hậu Thiên <em>Cấn ↔ Khôn</em>).</li>
+            </ul>
+          </div>
+
+          <div class="dcard">
+            <h3>6 Quẻ Kiểm Thử Nhanh (Bấm để lập ngay)</h3>
+            <div id="testCasesWrap"></div>
+          </div>
+
+          <div class="dcard">
+            <h3>Tượng Bát Quái (8 Quái Đơn)</h3>
+            <p style="font-size:11.6px;color:#E2E8F0;line-height:1.65;">
+              1 <strong>Càn</strong>: Thiên (Trời) • 2 <strong>Đoài</strong>: Trạch (Đầm) • 3 <strong>Ly</strong>: Hỏa (Lửa) • 4 <strong>Chấn</strong>: Lôi (Sấm)<br/>
+              5 <strong>Tốn</strong>: Phong (Gió) • 6 <strong>Khảm</strong>: Thủy (Nước) • 7 <strong>Cấn</strong>: Sơn (Núi) • 8 <strong>Khôn</strong>: Địa (Đất)
+            </p>
+          </div>
+
+          <div class="dcard">
+            <h3>8 Quẻ Lục Hợp &amp; 10 Quẻ Lục Xung</h3>
+            <p style="font-size:11.8px;color:#A9DFBF;line-height:1.55;margin-bottom:6px;">
+              <strong>8 Quẻ Lục Hợp:</strong> Bĩ, Thái, Phục, Tiết, Khốn, Bí, Lữ, Dự.
+            </p>
+            <p style="font-size:11.8px;color:#F5B7B1;line-height:1.55;">
+              <strong>10 Quẻ Lục Xung:</strong> 8 quẻ Bát Thuần (Càn, Khảm, Cấn, Chấn, Tốn, Ly, Khôn, Đoài) + Thiên Lôi Vô Vọng + Lôi Thiên Đại Tráng.
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast">Thông báo</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * 1. HẰNG SỐ & BẢNG NẠP GIÁP CHUẨN (bit 0=H1, bit 1=H2, bit 2=H3)
+       * ===================================================================== */
+      const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+      const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+      const CHI_EL = ['Thủy', 'Thổ', 'Mộc', 'Mộc', 'Thổ', 'Hỏa', 'Hỏa', 'Thổ', 'Kim', 'Kim', 'Thổ', 'Thủy'];
+      const EL_CLASS = { 'Mộc': 'c-el-moc', 'Hỏa': 'c-el-hoa', 'Thổ': 'c-el-tho', 'Kim': 'c-el-kim', 'Thủy': 'c-el-thuy' };
+      const EL_COLOR = { 'Mộc': '#196F3D', 'Hỏa': '#B03A2E', 'Thổ': '#9A7D0A', 'Kim': '#5D6D7E', 'Thủy': '#1F618D' };
+
+      const LUC_THU = ['Thanh Long', 'Chu Tước', 'Câu Trần', 'Đằng Xà', 'Bạch Hổ', 'Huyền Vũ'];
+      const TRUONG_SINH = ['T.Sinh', 'M.Dục', 'Q.Đới', 'L.Quan', 'Đ.Vượng', 'Suy', 'Bệnh', 'Tử', 'Mộ', 'Tuyệt', 'Thai', 'Dưỡng'];
+      const GENERATES = { 'Mộc': 'Hỏa', 'Hỏa': 'Thổ', 'Thổ': 'Kim', 'Kim': 'Thủy', 'Thủy': 'Mộc' };
+      const CONTROLS = { 'Mộc': 'Thổ', 'Thổ': 'Thủy', 'Thủy': 'Hỏa', 'Hỏa': 'Kim', 'Kim': 'Mộc' };
+      // Viết tắt 10 Thiên Can (10 chữ cái đầu đều khác nhau, không trùng)
+      const CAN_SHORT = ['G', 'Ấ', 'B', 'Đ', 'M', 'K', 'C', 'T', 'N', 'Q'];
+      // Viết tắt 5 Lục Thân (Tử Tôn = TT, Thê Tài = ThT để tránh trùng TT)
+      const LT_SHORT = { 'Phụ Mẫu': 'PM', 'Huynh Đệ': 'HĐ', 'Tử Tôn': 'TT', 'Thê Tài': 'ThT', 'Quan Quỷ': 'QQ' };
+
+      const SOLAR_TERMS = [
+        'Xuân Phân', 'Thanh Minh', 'Cốc Vũ', 'Lập Hạ', 'Tiểu Mãn', 'Mang Chủng',
+        'Hạ Chí', 'Tiểu Thử', 'Đại Thử', 'Lập Thu', 'Xử Thử', 'Bạch Lộ',
+        'Thu Phân', 'Hàn Lộ', 'Sương Giáng', 'Lập Đông', 'Tiểu Tuyết', 'Đại Tuyết',
+        'Đông Chí', 'Tiểu Hàn', 'Đại Hàn', 'Lập Xuân', 'Vũ Thủy', 'Kinh Trập'
+      ];
+
+      // Tiên Thiên Bát Quái: 1 Càn, 2 Đoài, 3 Ly, 4 Chấn, 5 Tốn, 6 Khảm, 7 Cấn, 8/0 Khôn
+      const TIEN_THIEN_TO_BIT = { 1: 7, 2: 3, 3: 5, 4: 1, 5: 6, 6: 2, 7: 4, 8: 0, 0: 0 };
+
+      // Exact Nạp Giáp table
+      const TRIGRAMS = {
+        7: { name: 'Càn', tuong: 'Thiên', image: 'Trời', element: 'Kim', inner: [[0, 0], [0, 2], [0, 4]], outer: [[8, 6], [8, 8], [8, 10]] },
+        1: { name: 'Chấn', tuong: 'Lôi', image: 'Sấm', element: 'Mộc', inner: [[6, 0], [6, 2], [6, 4]], outer: [[6, 6], [6, 8], [6, 10]] },
+        2: { name: 'Khảm', tuong: 'Thủy', image: 'Nước', element: 'Thủy', inner: [[4, 2], [4, 4], [4, 6]], outer: [[4, 8], [4, 10], [4, 0]] },
+        4: { name: 'Cấn', tuong: 'Sơn', image: 'Núi', element: 'Thổ', inner: [[2, 4], [2, 6], [2, 8]], outer: [[2, 10], [2, 0], [2, 2]] },
+        0: { name: 'Khôn', tuong: 'Địa', image: 'Đất', element: 'Thổ', inner: [[1, 7], [1, 5], [1, 3]], outer: [[9, 1], [9, 11], [9, 9]] },
+        6: { name: 'Tốn', tuong: 'Phong', image: 'Gió', element: 'Mộc', inner: [[7, 1], [7, 11], [7, 9]], outer: [[7, 7], [7, 5], [7, 3]] },
+        5: { name: 'Ly', tuong: 'Hỏa', image: 'Lửa', element: 'Hỏa', inner: [[5, 3], [5, 1], [5, 11]], outer: [[5, 9], [5, 7], [5, 5]] },
+        3: { name: 'Đoài', tuong: 'Trạch', image: 'Đầm', element: 'Kim', inner: [[3, 5], [3, 3], [3, 1]], outer: [[3, 11], [3, 9], [3, 7]] }
+      };
+
+      // 64 Vietnamese Hexagram names indexed by [lower][upper]
+      const HEX_NAMES = {
+        7: { 7: 'Thuần Càn', 3: 'Trạch Thiên Quải', 5: 'Hỏa Thiên Đại Hữu', 1: 'Lôi Thiên Đại Tráng', 6: 'Phong Thiên Tiểu Súc', 2: 'Thủy Thiên Nhu', 4: 'Sơn Thiên Đại Súc', 0: 'Địa Thiên Thái' },
+        3: { 7: 'Thiên Trạch Lý', 3: 'Thuần Đoài', 5: 'Hỏa Trạch Khuê', 1: 'Lôi Trạch Quy Muội', 6: 'Phong Trạch Trung Phu', 2: 'Thủy Trạch Tiết', 4: 'Sơn Trạch Tổn', 0: 'Địa Trạch Lâm' },
+        5: { 7: 'Thiên Hỏa Đồng Nhân', 3: 'Trạch Hỏa Cách', 5: 'Thuần Ly', 1: 'Lôi Hỏa Phong', 6: 'Phong Hỏa Gia Nhân', 2: 'Thủy Hỏa Ký Tế', 4: 'Sơn Hỏa Bí', 0: 'Địa Hỏa Minh Di' },
+        1: { 7: 'Thiên Lôi Vô Vọng', 3: 'Trạch Lôi Tùy', 5: 'Hỏa Lôi Phệ Hạp', 1: 'Thuần Chấn', 6: 'Phong Lôi Ích', 2: 'Thủy Lôi Truân', 4: 'Sơn Lôi Di', 0: 'Địa Lôi Phục' },
+        6: { 7: 'Thiên Phong Cấu', 3: 'Trạch Phong Đại Quá', 5: 'Hỏa Phong Đỉnh', 1: 'Lôi Phong Hằng', 6: 'Thuần Tốn', 2: 'Thủy Phong Tỉnh', 4: 'Sơn Phong Cổ', 0: 'Địa Phong Thăng' },
+        2: { 7: 'Thiên Thủy Tụng', 3: 'Trạch Thủy Khốn', 5: 'Hỏa Thủy Vị Tế', 1: 'Lôi Thủy Giải', 6: 'Phong Thủy Hoán', 2: 'Thuần Khảm', 4: 'Sơn Thủy Mông', 0: 'Địa Thủy Sư' },
+        4: { 7: 'Thiên Sơn Độn', 3: 'Trạch Sơn Hàm', 5: 'Hỏa Sơn Lữ', 1: 'Lôi Sơn Tiểu Quá', 6: 'Phong Sơn Tiệm', 2: 'Thủy Sơn Kiển', 4: 'Thuần Cấn', 0: 'Địa Sơn Khiêm' },
+        0: { 7: 'Thiên Địa Bĩ', 3: 'Trạch Địa Tụy', 5: 'Hỏa Địa Tấn', 1: 'Lôi Địa Dự', 6: 'Phong Địa Quan', 2: 'Thủy Địa Tỷ', 4: 'Sơn Địa Bác', 0: 'Thuần Khôn' }
+      };
+
+      // Tên tượng quẻ 64 quẻ theo [lower][upper] (tượng thiên nhiên + nghĩa cốt lõi Chu Dịch)
+      const HEX_TUONG_MEANING = {
+        7: { 7: 'Cương kiện', 3: 'Quyết đoán trừ bỏ', 5: 'Sở hữu lớn', 1: 'Cường thịnh lớn mạnh', 6: 'Tích tụ nhỏ', 2: 'Chờ đợi thời cơ', 4: 'Tích tụ lớn', 0: 'Giao hòa hanh thông' },
+        3: { 7: 'Lễ nghĩa thận trọng', 3: 'Vui vẻ hòa duyệt', 5: 'Bất hòa trái chiều', 1: 'Gái về nhà chồng', 6: 'Trung tín chân thành', 2: 'Tiết chế chừng mực', 4: 'Bớt dưới thêm trên', 0: 'Bao quát tiến lên' },
+        5: { 7: 'Đồng tâm hợp lực', 3: 'Cải cách đổi mới', 5: 'Sáng tỏ bám tựa', 1: 'Phong phú rực rỡ', 6: 'Tề gia đạo nhà', 2: 'Đã thành việc lớn', 4: 'Trang sức văn vẻ', 0: 'Ánh sáng bị che' },
+        1: { 7: 'Chân thực không càn', 3: 'Tùy thuận theo thời', 5: 'Cắn hợp xét xử', 1: 'Chấn động cảnh tỉnh', 6: 'Bổ ích tăng trưởng', 2: 'Gian nan khởi đầu', 4: 'Nuôi dưỡng cẩn trọng', 0: 'Phục hồi quay lại' },
+        6: { 7: 'Gặp gỡ bất ngờ', 3: 'Thái quá vượt mức', 5: 'Đỉnh vạc vững vàng', 1: 'Bền bỉ lâu dài', 6: 'Thấm nhuần mềm dẻo', 2: 'Giếng nước nuôi đời', 4: 'Chỉnh đốn hư hại', 0: 'Tiến lên vươn cao' },
+        2: { 7: 'Tranh chấp kiện tụng', 3: 'Khốn cùng thử thách', 5: 'Chưa thành chờ dịp', 1: 'Giải tỏa cởi bỏ', 6: 'Tan rã ly tán', 2: 'Hiểm trở trùng trùng', 4: 'Khai mở u tối', 0: 'Xuất quân kỷ luật' },
+        4: { 7: 'Lui tránh giữ mình', 3: 'Cảm ứng giao hòa', 5: 'Lữ khách tạm cư', 1: 'Vượt quá chút ít', 6: 'Tiến dần từng bước', 2: 'Khó khăn cản trở', 4: 'Dừng lại tĩnh tại', 0: 'Khiêm nhường' },
+        0: { 7: 'Bế tắc cách trở', 3: 'Tụ họp sum vầy', 5: 'Tiến lên sáng tỏ', 1: 'Vui vẻ dự bị', 6: 'Quan sát chiêm nghiệm', 2: 'Gắn kết thân cận', 4: 'Bào mòn rơi rụng', 0: 'Nhu thuận bao dung' }
+      };
+
+      function getHexTuong(low, up) {
+        const tUp = TRIGRAMS[up];
+        const tLow = TRIGRAMS[low];
+        const image = `${tUp.image} trên ${tLow.image}`;
+        const meaning = (HEX_TUONG_MEANING[low] && HEX_TUONG_MEANING[low][up]) || '';
+        const trigramPair = `Thượng: ${tUp.name} (${tUp.tuong}) • Hạ: ${tLow.name} (${tLow.tuong})`;
+        return {
+          image,
+          meaning,
+          text: meaning ? `${image} • ${meaning}` : image,
+          trigramPair
+        };
+      }
+
+      // Programmatic Kinh Phòng Palace Table (8 pure palaces -> 64 hexagrams)
+      const PALACE_MAP = {};
+      (function buildPalaceTable() {
+        const steps = [
+          { type: 'Bát Thuần', world: 6, response: 3, flip: 0 },
+          { type: 'Nhất Thế', world: 1, response: 4, flip: 1 },
+          { type: 'Nhị Thế', world: 2, response: 5, flip: 2 },
+          { type: 'Tam Thế', world: 3, response: 6, flip: 4 },
+          { type: 'Tứ Thế', world: 4, response: 1, flip: 8 },
+          { type: 'Ngũ Thế', world: 5, response: 2, flip: 16 },
+          { type: 'Du Hồn', world: 4, response: 1, flip: 8 },
+          { type: 'Quy Hồn', world: 3, response: 6, flip: 7 }
+        ];
+        [7, 2, 4, 1, 6, 5, 0, 3].forEach(p => {
+          let bits = (p << 3) | p;
+          steps.forEach((s, idx) => {
+            if (idx > 0) bits ^= s.flip;
+            const low = bits & 7;
+            const up = (bits >> 3) & 7;
+            PALACE_MAP[`${low}-${up}`] = { palace: p, type: s.type, world: s.world, response: s.response };
+          });
+        });
+      })();
+
+      const isChiClash = (a, b) => Math.abs(a - b) === 6;
+      const LUC_HOP_MAP = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };
+      const isChiHop = (a, b) => LUC_HOP_MAP[a] === b;
+      const TOMB_MAP = { 'Mộc': 7, 'Hỏa': 10, 'Thổ': 4, 'Kim': 1, 'Thủy': 4 }; // Thủy Thổ đồng cung: mộ tại Thìn
+
+      // 6 Built-in Test Cases
+      const TEST_CASES = [
+        {
+          label: '1. Trạch Sơn Hàm (H3 động) → Trạch Địa Tụy',
+          expected: 'Không phản/phục ngâm',
+          lines: [{ yang: 0, moving: 0 }, { yang: 0, moving: 0 }, { yang: 1, moving: 1 }, { yang: 1, moving: 0 }, { yang: 1, moving: 0 }, { yang: 0, moving: 0 }]
+        },
+        {
+          label: '2. Thủy Địa Tỷ (H2, H3 động) → Thủy Phong Tỉnh',
+          expected: 'NỘI QUÁI PHẢN NGÂM (Khôn ↔ Tốn)',
+          lines: [{ yang: 0, moving: 0 }, { yang: 0, moving: 1 }, { yang: 0, moving: 1 }, { yang: 0, moving: 0 }, { yang: 1, moving: 0 }, { yang: 0, moving: 0 }]
+        },
+        {
+          label: '3. Địa Thiên Thái (H5, H6 động) → Phong Thiên Tiểu Súc',
+          expected: 'NGOẠI QUÁI PHẢN NGÂM (Khôn ↔ Tốn)',
+          lines: [{ yang: 1, moving: 0 }, { yang: 1, moving: 0 }, { yang: 1, moving: 0 }, { yang: 0, moving: 0 }, { yang: 0, moving: 1 }, { yang: 0, moving: 1 }]
+        },
+        {
+          label: '4. Địa Phong Thăng (H2,H3,H5,H6 động) → Phong Địa Quán',
+          expected: 'TOÀN QUẺ PHẢN NGÂM',
+          lines: [{ yang: 0, moving: 0 }, { yang: 1, moving: 1 }, { yang: 1, moving: 1 }, { yang: 0, moving: 0 }, { yang: 0, moving: 1 }, { yang: 0, moving: 1 }]
+        },
+        {
+          label: '5. Thuần Càn (H2, H3 động) → Thiên Lôi Vô Vọng',
+          expected: 'NỘI QUÁI PHỤC NGÂM (Càn ↔ Chấn)',
+          lines: [{ yang: 1, moving: 0 }, { yang: 1, moving: 1 }, { yang: 1, moving: 1 }, { yang: 1, moving: 0 }, { yang: 1, moving: 0 }, { yang: 1, moving: 0 }]
+        },
+        {
+          label: '6. Thuần Càn (H2,H3,H5,H6 động) → Thuần Chấn',
+          expected: 'TOÀN QUẺ PHỤC NGÂM',
+          lines: [{ yang: 1, moving: 0 }, { yang: 1, moving: 1 }, { yang: 1, moving: 1 }, { yang: 1, moving: 0 }, { yang: 1, moving: 1 }, { yang: 1, moving: 1 }]
+        }
+      ];
+
+      /* =====================================================================
+       * 2. LỊCH PHÁP VIỆT NAM UTC+7 (MEEUS TIẾT KHÍ & ÂM LỊCH HỒ NGỌC ĐỨC)
+       * ===================================================================== */
+      function jdFromDate(dd, mm, yy) {
+        const a = Math.floor((14 - mm) / 12);
+        const y = yy + 4800 - a;
+        const m = mm + 12 * a - 3;
+        let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+        if (jd < 2299161) {
+          jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+        }
+        return jd;
+      }
+
+      function sunLongitudeDeg(jdnUTC) {
+        const T = (jdnUTC - 2451545.0) / 36525.0;
+        const T2 = T * T;
+        const dr = Math.PI / 180;
+        let L0 = (280.46646 + 36000.76983 * T + 0.0003032 * T2) % 360;
+        if (L0 < 0) L0 += 360;
+        const M = 357.52911 + 35999.05029 * T - 0.0001537 * T2;
+        const C = (1.914602 - 0.004817 * T - 0.000014 * T2) * Math.sin(M * dr)
+          + (0.019993 - 0.000101 * T) * Math.sin(2 * M * dr)
+          + 0.000289 * Math.sin(3 * M * dr);
+        let trueLon = (L0 + C) % 360;
+        if (trueLon < 0) trueLon += 360;
+        const omega = 125.04 - 1934.136 * T;
+        let apparent = (trueLon - 0.00569 - 0.00478 * Math.sin(omega * dr)) % 360;
+        if (apparent < 0) apparent += 360;
+        return apparent;
+      }
+
+      function getNewMoonDay(k, tz) {
+        const T = k / 1236.85;
+        const T2 = T * T;
+        const T3 = T2 * T;
+        const dr = Math.PI / 180;
+        let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+        Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+        const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+        const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+        const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+        let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+        C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr);
+        C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr)) - 0.0074 * Math.sin(dr * (M - Mpr));
+        C1 = C1 + 0.0004 * Math.sin(dr * (2 * F + M)) - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+        C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+        const deltat = T < -11
+          ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+          : -0.000278 + 0.000265 * T + 0.000262 * T2;
+        return Math.floor(Jd1 + C1 - deltat + 0.5 + tz / 24);
+      }
+
+      function getSunSector(jdn, tz) {
+        return Math.floor(sunLongitudeDeg(jdn - 0.5 - tz / 24) / 30);
+      }
+
+      function getLunarMonth11(yy, tz) {
+        const off = jdFromDate(31, 12, yy) - 2415021;
+        const k = Math.floor(off / 29.530588853);
+        let nm = getNewMoonDay(k, tz);
+        if (getSunSector(nm, tz) >= 9) nm = getNewMoonDay(k - 1, tz);
+        return nm;
+      }
+
+      function getLeapMonthOffset(a11, tz) {
+        const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+        let last = 0, i = 1;
+        let arc = getSunSector(getNewMoonDay(k + i, tz), tz);
+        do {
+          last = arc;
+          i++;
+          arc = getSunSector(getNewMoonDay(k + i, tz), tz);
+        } while (arc !== last && i < 14);
+        return i - 1;
+      }
+
+      function solarToLunar(dd, mm, yy, tz = 7) {
+        const dayNumber = jdFromDate(dd, mm, yy);
+        const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+        let monthStart = getNewMoonDay(k + 1, tz);
+        if (monthStart > dayNumber) monthStart = getNewMoonDay(k, tz);
+        let a11 = getLunarMonth11(yy, tz);
+        let b11 = a11;
+        let lunarYear;
+        if (a11 >= monthStart) {
+          lunarYear = yy;
+          a11 = getLunarMonth11(yy - 1, tz);
+        } else {
+          lunarYear = yy + 1;
+          b11 = getLunarMonth11(yy + 1, tz);
+        }
+        const lunarDay = dayNumber - monthStart + 1;
+        const diff = Math.floor((monthStart - a11) / 29);
+        let leap = 0;
+        let lunarMonth = diff + 11;
+        if (b11 - a11 > 365) {
+          const leapOff = getLeapMonthOffset(a11, tz);
+          if (diff >= leapOff) {
+            lunarMonth = diff + 10;
+            if (diff === leapOff) leap = 1;
+          }
+        }
+        if (lunarMonth > 12) lunarMonth -= 12;
+        if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+        return { day: lunarDay, month: lunarMonth, year: lunarYear, leap };
+      }
+
+      function computeCalendar(dateObj, daySwitchHour) {
+        const yy = dateObj.getFullYear();
+        const mm = dateObj.getMonth() + 1;
+        const dd = dateObj.getDate();
+        const hh = dateObj.getHours();
+        const min = dateObj.getMinutes();
+
+        let calcJd = jdFromDate(dd, mm, yy);
+        if (daySwitchHour === 23 && hh >= 23) calcJd += 1;
+
+        const utcHours = hh + min / 60 - 7;
+        const jdExactUTC = jdFromDate(dd, mm, yy) - 0.5 + utcHours / 24;
+        const lon = sunLongitudeDeg(jdExactUTC);
+        const tietKhi = SOLAR_TERMS[Math.floor(lon / 15)];
+
+        const monthOrder = Math.floor(((lon - 315 + 360) % 360) / 30);
+        const monthChiIdx = (2 + monthOrder) % 12;
+        let baziYear = yy;
+        if (mm === 1 || (mm === 2 && lon >= 270 && lon < 315)) baziYear = yy - 1;
+        const yearCanIdx = ((baziYear - 4) % 10 + 10) % 10;
+        const yearChiIdx = ((baziYear - 4) % 12 + 12) % 12;
+        const monthCanIdx = (((yearCanIdx % 5) * 2 + 2) + monthOrder) % 10;
+
+        const dayCanIdx = (calcJd + 9) % 10;
+        const dayChiIdx = (calcJd + 1) % 12;
+        const hourChiIdx = Math.floor((hh + 1) / 2) % 12;
+        const hourCanIdx = (((dayCanIdx % 5) * 2) + hourChiIdx) % 10;
+
+        const weekStartChi = (dayChiIdx - dayCanIdx + 12) % 12;
+        const tk1 = (weekStartChi + 10) % 12;
+        const tk2 = (weekStartChi + 11) % 12;
+
+        const lunar = solarToLunar(dd, mm, yy, 7);
+        const pad = n => String(n).padStart(2, '0');
+
+        return {
+          solarStr: `${pad(dd)}/${pad(mm)}/${yy} - ${pad(hh)}:${pad(min)}`,
+          fileTime: `${yy}${pad(mm)}${pad(dd)}-${pad(hh)}${pad(min)}`,
+          lunarStr: `${pad(lunar.day)}/${pad(lunar.month)}${lunar.leap ? ' (Nhuận)' : ''}/${lunar.year}`,
+          tietKhi,
+          yearCanIdx, yearChiIdx,
+          monthCanIdx, monthChiIdx,
+          dayCanIdx, dayChiIdx,
+          hourCanIdx, hourChiIdx,
+          tkIndices: [tk1, tk2],
+          tkNames: `${CHI[tk1]}, ${CHI[tk2]}`,
+          dayEl: CHI_EL[dayChiIdx],
+          monthEl: CHI_EL[monthChiIdx],
+          dayLabel: `${CAN[dayCanIdx]} ${CHI[dayChiIdx]} - ${CHI_EL[dayChiIdx]}`,
+          monthLabel: `${CAN[monthCanIdx]} ${CHI[monthChiIdx]} - ${CHI_EL[monthChiIdx]}`,
+          yearLabel: `${CAN[yearCanIdx]} ${CHI[yearChiIdx]}`,
+          hourLabel: `${CAN[hourCanIdx]} ${CHI[hourChiIdx]}`
+        };
+      }
+
+      /* =====================================================================
+       * 3. THUẬT TOÁN LỤC HÀO, PHẢN/PHỤC NGÂM CHUẨN NẠP GIÁP & 18 THẦN SÁT
+       * ===================================================================== */
+      function getLucThan(palaceEl, lineEl) {
+        if (palaceEl === lineEl) return 'Huynh Đệ';
+        if (GENERATES[palaceEl] === lineEl) return 'Tử Tôn';
+        if (CONTROLS[palaceEl] === lineEl) return 'Thê Tài';
+        if (CONTROLS[lineEl] === palaceEl) return 'Quan Quỷ';
+        return 'Phụ Mẫu';
+      }
+
+      function getLucThuStart(dayCanIdx) {
+        if (dayCanIdx <= 1) return 0; // Giáp/Ất -> Thanh Long
+        if (dayCanIdx <= 3) return 1; // Bính/Đinh -> Chu Tước
+        if (dayCanIdx === 4) return 2; // Mậu -> Câu Trần
+        if (dayCanIdx === 5) return 3; // Kỷ -> Đằng Xà
+        if (dayCanIdx <= 7) return 4; // Canh/Tân -> Bạch Hổ
+        return 5; // Nhâm/Quý -> Huyền Vũ
+      }
+
+      function getTruongSinh(lineEl, targetChiIdx) {
+        let start = 11; // Mộc -> Hợi
+        if (lineEl === 'Kim') start = 5; // Tỵ
+        else if (lineEl === 'Hỏa') start = 2; // Dần
+        else if (lineEl === 'Thủy' || lineEl === 'Thổ') start = 8; // Thủy Thổ đồng cung -> Thân
+        return TRUONG_SINH[(targetChiIdx - start + 12) % 12];
+      }
+
+      function checkLucXung(ccArr) {
+        return isChiClash(ccArr[0].chiIdx, ccArr[3].chiIdx)
+          && isChiClash(ccArr[1].chiIdx, ccArr[4].chiIdx)
+          && isChiClash(ccArr[2].chiIdx, ccArr[5].chiIdx);
+      }
+
+      function checkLucHop(ccArr) {
+        return isChiHop(ccArr[0].chiIdx, ccArr[3].chiIdx)
+          && isChiHop(ccArr[1].chiIdx, ccArr[4].chiIdx)
+          && isChiHop(ccArr[2].chiIdx, ccArr[5].chiIdx);
+      }
+
+      function getPhiPhucRel(phiEl, phucEl) {
+        if (phiEl === phucEl) return 'Tỷ hòa';
+        if (GENERATES[phiEl] === phucEl) return 'Phi sinh Phục';
+        if (GENERATES[phucEl] === phiEl) return 'Phục sinh Phi';
+        if (CONTROLS[phiEl] === phucEl) return 'Phi khắc Phục';
+        return 'Phục khắc Phi';
+      }
+
+      function getNapGiapArray(low, up) {
+        return [...TRIGRAMS[low].inner, ...TRIGRAMS[up].outer].map(([canIdx, chiIdx]) => ({
+          canIdx,
+          chiIdx,
+          canShort: CAN_SHORT[canIdx],
+          chi: CHI[chiIdx],
+          el: CHI_EL[chiIdx],
+          text: `${CAN_SHORT[canIdx]}.${CHI[chiIdx]}-${CHI_EL[chiIdx]}`
+        }));
+      }
+
+      // Quái Thân (theo âm dương hào Thế: Dương từ Tý, Âm từ Ngọ, đếm tới vị trí hào Thế)
+      function getQuaiThanInfo(linesState, worldLineNum, mainCC) {
+        const isYang = Boolean(linesState[worldLineNum - 1].yang);
+        const start = isYang ? 0 : 6; // Dương: khởi Tý(0), Âm: khởi Ngọ(6)
+        const chiIdx = (start + (worldLineNum - 1)) % 12;
+        const el = CHI_EL[chiIdx];
+        const lineNums = [];
+        for (let i = 0; i < 6; i++) {
+          if (mainCC[i].chiIdx === chiIdx) lineNums.push(i + 1);
+        }
+        const value = lineNums.length
+          ? `${CHI[chiIdx]}-${el} (${lineNums.map(n => 'H' + n).join(', ')})`
+          : `${CHI[chiIdx]}-${el} (ẩn)`;
+        const title = `Quái Thân: Hào Thế (Hào ${worldLineNum}) là ${isYang ? 'Dương, khởi Tý' : 'Âm, khởi Ngọ'} → ${CHI[chiIdx]}-${el} | ${lineNums.length ? 'Hiện tại: ' + lineNums.map(n => 'Hào ' + n).join(', ') : 'Không hiện trên 6 hào quẻ chủ'}`;
+        return { chiIdx, chi: CHI[chiIdx], el, isYang, lineNums, value, hit: lineNums.length > 0, title };
+      }
+
+      // Thế Thân (theo Địa Chi hào Thế -> vị trí hào trên quẻ chủ)
+      // Tý/Ngọ -> Hào Sơ (1), Sửu/Mùi -> Hào 2, Dần/Thân -> Hào 3, Mão/Dậu -> Hào 4, Thìn/Tuất -> Hào 5, Tỵ/Hợi -> Hào 6
+      function getTheThanInfo(mainCC, worldLineNum) {
+        const worldChi = mainCC[worldLineNum - 1].chiIdx;
+        const lineNum = (worldChi % 6) + 1;
+        const target = mainCC[lineNum - 1];
+        const lineLabel = lineNum === 1 ? 'Hào Sơ' : `Hào ${lineNum}`;
+        const value = `${lineLabel} (${target.chi})`;
+        const title = `Thế Thân: Hào Thế là ${CHI[worldChi]} → an tại ${lineLabel} (${target.chi}-${target.el})`;
+        return { worldChi, lineNum, lineLabel, chiIdx: target.chiIdx, chi: target.chi, el: target.el, value, hit: true, title };
+      }
+
+      function getThanSatList(cal, mainChiSet, mainCC, quaiThanInfo, theThanInfo) {
+        const c = cal.dayCanIdx;
+        const dc = cal.dayChiIdx;
+        const mc = cal.monthChiIdx;
+
+        // 1. Quý Nhân (theo Can Ngày)
+        let qn = [];
+        if (c === 0 || c === 4) qn = [1, 7]; // Giáp, Mậu → Sửu, Mùi
+        else if (c === 1 || c === 5) qn = [0, 8]; // Ất, Kỷ → Tý, Thân
+        else if (c === 2 || c === 3) qn = [11, 9]; // Bính, Đinh → Hợi, Dậu
+        else if (c === 6 || c === 7) qn = [2, 6]; // Canh, Tân → Dần, Ngọ
+        else qn = [5, 3]; // Nhâm, Quý → Tỵ, Mão
+
+        // 2-4. Lộc Thần, Dương Nhận, Văn Xương
+        const loc = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0][c];
+        const dn = [3, 4, 6, 7, 6, 7, 9, 10, 0, 1][c];
+        const vx = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3][c];
+
+        // 5-12. Theo Tam Hợp Chi Ngày: 0=Thân-Tý-Thìn, 1=Dần-Ngọ-Tuất, 2=Tỵ-Dậu-Sửu, 3=Hợi-Mão-Mùi
+        let grp = 0;
+        if (dc === 8 || dc === 0 || dc === 4) grp = 0;
+        else if (dc === 2 || dc === 6 || dc === 10) grp = 1;
+        else if (dc === 5 || dc === 9 || dc === 1) grp = 2;
+        else grp = 3;
+
+        const dichMa = [2, 8, 11, 5][grp];
+        const daoHoa = [9, 3, 6, 0][grp];
+        const tuongTinh = [0, 6, 9, 3][grp];
+        const kiepSat = [5, 11, 2, 8][grp];
+        const hoaCai = [4, 10, 1, 7][grp];
+        const muuTinh = [10, 4, 7, 1][grp];
+        const taiSat = [6, 0, 3, 9][grp];
+        const vongThan = [11, 5, 8, 2][grp];
+
+        // 13. Thiên Y
+        const thienY = (mc + 11) % 12;
+
+        // 14. Thiên Hỉ (theo mùa Chi Tháng)
+        let thienHi = 10;
+        if (mc === 2 || mc === 3 || mc === 4) thienHi = 10; // Xuân -> Tuất
+        else if (mc === 5 || mc === 6 || mc === 7) thienHi = 1; // Hạ -> Sửu
+        else if (mc === 8 || mc === 9 || mc === 10) thienHi = 4; // Thu -> Thìn
+        else thienHi = 7; // Đông -> Mùi
+
+        const items = [
+          { name: 'Quý Nhân', chis: qn },
+          { name: 'Lộc Thần', chis: [loc] },
+          { name: 'Dương Nhận', chis: [dn] },
+          { name: 'Văn Xương', chis: [vx] },
+          { name: 'Dịch Mã', chis: [dichMa] },
+          { name: 'Đào Hoa', chis: [daoHoa] },
+          { name: 'Tướng Tinh', chis: [tuongTinh] },
+          { name: 'Kiếp Sát', chis: [kiepSat] },
+          { name: 'Hoa Cái', chis: [hoaCai] },
+          { name: 'Mưu Tinh', chis: [muuTinh] },
+          { name: 'Tai Sát', chis: [taiSat] },
+          { name: 'Vong Thần', chis: [vongThan] },
+          { name: 'Thiên Y', chis: [thienY] },
+          { name: 'Thiên Hỉ', chis: [thienHi] }
+        ].map(it => ({
+          name: it.name,
+          value: it.chis.map(i => CHI[i]).join(', '),
+          hit: it.chis.some(i => mainChiSet.has(i)),
+          wide: false,
+          noUngTag: false
+        }));
+
+        // 15. Quái Thân & 16. Thế Thân
+        items.push({
+          name: 'Quái Thân',
+          value: quaiThanInfo.value,
+          hit: quaiThanInfo.hit,
+          wide: false,
+          noUngTag: true,
+          title: quaiThanInfo.title
+        });
+        items.push({
+          name: 'Thế Thân',
+          value: theThanInfo.value,
+          hit: theThanInfo.hit,
+          wide: false,
+          noUngTag: true,
+          title: theThanInfo.title
+        });
+
+        // 17. Hương Khuê: hào mà Quái Thân khắc
+        const hkEl = CONTROLS[quaiThanInfo.el];
+        const hkLines = mainCC
+          .map((cc, i) => ({ lineNum: i + 1, chi: cc.chi, el: cc.el }))
+          .filter(x => x.el === hkEl);
+        const hkVal = hkLines.length
+          ? `${hkLines.map(x => `${x.lineNum === 1 ? 'Hào Sơ' : 'Hào ' + x.lineNum} (${x.chi})`).join(', ')} [${hkEl}]`
+          : `Hành ${hkEl} (ẩn trên quẻ chủ)`;
+        items.push({
+          name: 'Hương Khuê',
+          value: hkVal,
+          hit: hkLines.length > 0,
+          wide: true,
+          noUngTag: true,
+          title: `Hương Khuê: Hào bị Quái Thân (${quaiThanInfo.chi}-${quaiThanInfo.el}) khắc → hành ${hkEl} | ${hkLines.length ? 'Gặp tại: ' + hkLines.map(x => 'Hào ' + x.lineNum + ' (' + x.chi + ')').join(', ') : 'Không hiện trên 6 hào quẻ chủ'}`
+        });
+
+        // 18. Sàng Trướng: hào mà Quái Thân sinh cho
+        const stEl = GENERATES[quaiThanInfo.el];
+        const stLines = mainCC
+          .map((cc, i) => ({ lineNum: i + 1, chi: cc.chi, el: cc.el }))
+          .filter(x => x.el === stEl);
+        const stVal = stLines.length
+          ? `${stLines.map(x => `${x.lineNum === 1 ? 'Hào Sơ' : 'Hào ' + x.lineNum} (${x.chi})`).join(', ')} [${stEl}]`
+          : `Hành ${stEl} (ẩn trên quẻ chủ)`;
+        items.push({
+          name: 'Sàng Trướng',
+          value: stVal,
+          hit: stLines.length > 0,
+          wide: true,
+          noUngTag: true,
+          title: `Sàng Trướng: Hào được Quái Thân (${quaiThanInfo.chi}-${quaiThanInfo.el}) sinh → hành ${stEl} | ${stLines.length ? 'Gặp tại: ' + stLines.map(x => 'Hào ' + x.lineNum + ' (' + x.chi + ')').join(', ') : 'Không hiện trên 6 hào quẻ chủ'}`
+        });
+
+        return items;
+      }
+
+      function computeHexagram(linesState, dateObj, methodName, settings) {
+        const cal = computeCalendar(dateObj, settings.daySwitch);
+        const low = (linesState[0].yang ? 1 : 0) | (linesState[1].yang ? 2 : 0) | (linesState[2].yang ? 4 : 0);
+        const up = (linesState[3].yang ? 1 : 0) | (linesState[4].yang ? 2 : 0) | (linesState[5].yang ? 4 : 0);
+
+        const hasMoving = linesState.some(l => l.moving);
+        const changedLines = linesState.map(l => ({ yang: l.moving ? !l.yang : l.yang }));
+        const cLow = (changedLines[0].yang ? 1 : 0) | (changedLines[1].yang ? 2 : 0) | (changedLines[2].yang ? 4 : 0);
+        const cUp = (changedLines[3].yang ? 1 : 0) | (changedLines[4].yang ? 2 : 0) | (changedLines[5].yang ? 4 : 0);
+
+        const mainMeta = PALACE_MAP[`${low}-${up}`];
+        const changedMeta = PALACE_MAP[`${cLow}-${cUp}`];
+        const palaceEl = TRIGRAMS[mainMeta.palace].element;
+
+        const mainCC = getNapGiapArray(low, up);
+        const changedCC = getNapGiapArray(cLow, cUp);
+        const pureCC = getNapGiapArray(mainMeta.palace, mainMeta.palace);
+
+        const mainXung = checkLucXung(mainCC);
+        const mainHop = checkLucHop(mainCC);
+        const changedXung = hasMoving ? checkLucXung(changedCC) : false;
+        const changedHop = hasMoving ? checkLucHop(changedCC) : false;
+
+        // STRICT NẠP GIÁP PHẢN NGÂM & PHỤC NGÂM (chỉ xét khi có hào động)
+        let innerPhanNgam = false, outerPhanNgam = false;
+        let innerPhucNgam = false, outerPhucNgam = false;
+        if (hasMoving) {
+          const innerHasMoving = linesState[0].moving || linesState[1].moving || linesState[2].moving;
+          const outerHasMoving = linesState[3].moving || linesState[4].moving || linesState[5].moving;
+
+          innerPhanNgam = innerHasMoving && [0, 1, 2].every(i => isChiClash(mainCC[i].chiIdx, changedCC[i].chiIdx));
+          outerPhanNgam = outerHasMoving && [3, 4, 5].every(i => isChiClash(mainCC[i].chiIdx, changedCC[i].chiIdx));
+
+          innerPhucNgam = innerHasMoving && [0, 1, 2].every(i => mainCC[i].chiIdx === changedCC[i].chiIdx);
+          outerPhucNgam = outerHasMoving && [3, 4, 5].every(i => mainCC[i].chiIdx === changedCC[i].chiIdx);
+        }
+
+        let ngamBadge = null; // { text, cls }
+        if (innerPhanNgam && outerPhanNgam) ngamBadge = { text: 'TOÀN QUẺ PHẢN NGÂM', cls: 'phan' };
+        else if (innerPhucNgam && outerPhucNgam) ngamBadge = { text: 'TOÀN QUẺ PHỤC NGÂM', cls: 'phuc' };
+        else if (outerPhanNgam && innerPhucNgam) ngamBadge = { text: 'NGOẠI PHẢN NGÂM • NỘI PHỤC NGÂM', cls: 'mixed' };
+        else if (innerPhanNgam && outerPhucNgam) ngamBadge = { text: 'NỘI PHẢN NGÂM • NGOẠI PHỤC NGÂM', cls: 'mixed' };
+        else if (innerPhanNgam) ngamBadge = { text: 'NỘI QUÁI PHẢN NGÂM', cls: 'phan' };
+        else if (outerPhanNgam) ngamBadge = { text: 'NGOẠI QUÁI PHẢN NGÂM', cls: 'phan' };
+        else if (innerPhucNgam) ngamBadge = { text: 'NỘI QUÁI PHỤC NGÂM', cls: 'phuc' };
+        else if (outerPhucNgam) ngamBadge = { text: 'NGOẠI QUÁI PHỤC NGÂM', cls: 'phuc' };
+
+        // Phục Thần (Lục Thân ẩn phục ở quẻ gốc Bát Thuần bản cung)
+        const rootHexName = HEX_NAMES[mainMeta.palace][mainMeta.palace];
+        const rootHexTuong = getHexTuong(mainMeta.palace, mainMeta.palace);
+        const mainTuong = getHexTuong(low, up);
+        const changedTuong = hasMoving ? getHexTuong(cLow, cUp) : null;
+        const presentLT = new Set(mainCC.map(cc => getLucThan(palaceEl, cc.el)));
+        const ltStart = getLucThuStart(cal.dayCanIdx);
+        const rows = [];
+        const phucAllList = [];
+        const phucList = [];
+        const movingNotes = [];
+        const mainChiSet = new Set();
+
+        for (let i = 0; i < 6; i++) {
+          const lineNum = i + 1;
+          const isYang = Boolean(linesState[i].yang);
+          const isMoving = Boolean(linesState[i].moving);
+          const cc = mainCC[i];
+          const ccc = changedCC[i];
+          mainChiSet.add(cc.chiIdx);
+
+          const lt = getLucThan(palaceEl, cc.el);
+          // Lục thân quẻ biến luôn tính theo Ngũ Hành Cung Quẻ Chính
+          const cLt = getLucThan(palaceEl, ccc.el);
+
+          const pcc = pureCC[i];
+          const pLt = getLucThan(palaceEl, pcc.el);
+          const pIsTK = cal.tkIndices.includes(pcc.chiIdx);
+          const pCan = CAN[pcc.canIdx];
+          const pCanShort = CAN_SHORT[pcc.canIdx];
+          const pCanChiText = `${pCanShort}.${pcc.chi}-${pcc.el}`;
+          const pCanChiFull = `${pCan} ${pcc.chi}-${pcc.el}`;
+          const phiCanChi = `${CAN[cc.canIdx]} ${cc.chi}-${cc.el}`;
+          const phiPhucRel = getPhiPhucRel(cc.el, pcc.el);
+          const isHidden = !presentLT.has(pLt);
+          const phucInfo = {
+            lineNum,
+            lucThan: pLt,
+            ltShort: LT_SHORT[pLt],
+            can: pCan,
+            chi: pcc.chi,
+            el: pcc.el,
+            canChiText: pCanChiText,
+            canChiFull: pCanChiFull,
+            isTK: pIsTK,
+            isHidden,
+            phiLucThan: lt,
+            phiChi: cc.chi,
+            phiEl: cc.el,
+            phiCanChi,
+            phiPhucRel
+          };
+          const phucThan = `${pcc.chi}-${pcc.el}${pIsTK ? ' (K)' : ''}`;
+          const phucThanLong = `${pLt} ${pCanChiText}${pIsTK ? ' (K)' : ''}`;
+          phucAllList.push(phucInfo);
+          if (isHidden) phucList.push(phucInfo);
+
+          const tkMain = cal.tkIndices.includes(cc.chiIdx) ? 'K' : '-';
+          const tkChanged = hasMoving && cal.tkIndices.includes(ccc.chiIdx) ? 'K' : '-';
+          const tu = mainMeta.world === lineNum ? 'Thế' : (mainMeta.response === lineNum ? 'Ứng' : '');
+          const cTu = hasMoving ? (changedMeta.world === lineNum ? 'Thế' : (changedMeta.response === lineNum ? 'Ứng' : '')) : '';
+          const lucThu = LUC_THU[(ltStart + i) % 6];
+          const tsNgay = getTruongSinh(cc.el, cal.dayChiIdx);
+          const tsThang = getTruongSinh(cc.el, cal.monthChiIdx);
+
+          const isLinePhanNgam = isMoving && isChiClash(cc.chiIdx, ccc.chiIdx);
+          const isLinePhucNgam = isMoving && cc.chiIdx === ccc.chiIdx;
+
+          if (isMoving) {
+            const tags = [];
+            if (GENERATES[ccc.el] === cc.el) tags.push('Hồi đầu sinh');
+            if (CONTROLS[ccc.el] === cc.el) tags.push('Hồi đầu khắc');
+            if (ccc.el === cc.el) {
+              if ((cc.chiIdx === 2 && ccc.chiIdx === 3) || (cc.chiIdx === 5 && ccc.chiIdx === 6) || (cc.chiIdx === 8 && ccc.chiIdx === 9) || (cc.chiIdx === 11 && ccc.chiIdx === 0) || (cc.chiIdx === 1 && ccc.chiIdx === 4) || (cc.chiIdx === 4 && ccc.chiIdx === 7) || (cc.chiIdx === 7 && ccc.chiIdx === 10)) tags.push('Hóa tiến thần');
+              if ((cc.chiIdx === 3 && ccc.chiIdx === 2) || (cc.chiIdx === 6 && ccc.chiIdx === 5) || (cc.chiIdx === 9 && ccc.chiIdx === 8) || (cc.chiIdx === 0 && ccc.chiIdx === 11) || (cc.chiIdx === 4 && ccc.chiIdx === 1) || (cc.chiIdx === 7 && ccc.chiIdx === 4) || (cc.chiIdx === 10 && ccc.chiIdx === 7)) tags.push('Hóa thoái thần');
+            }
+            if (isLinePhanNgam) tags.push('Hóa phản ngâm (Biến xung)');
+            if (isLinePhucNgam) tags.push('Hóa phục ngâm');
+            if (!isLinePhanNgam && isChiHop(cc.chiIdx, ccc.chiIdx)) tags.push('Biến hợp');
+            if (tkChanged === 'K') tags.push('Hóa không');
+            if (getTruongSinh(cc.el, ccc.chiIdx) === 'Tuyệt') tags.push('Hóa tuyệt');
+            if (TOMB_MAP[cc.el] === ccc.chiIdx) tags.push('Hóa mộ');
+            movingNotes.push(`<strong>Hào ${lineNum} (${cc.chi} → ${ccc.chi}):</strong> ${tags.length ? tags.join(', ') : 'Biến bình thường'}`);
+          }
+
+          rows.push({
+            lineNum, isYang, isMoving, tu,
+            lucThan: lt, lucThanFull: lt,
+            canChi: cc.text, phucThan, phucThanLong, phucInfo, tkMain,
+            cLucThan: hasMoving ? cLt : '-',
+            cLucThanFull: hasMoving ? cLt : '-',
+            cCanChi: hasMoving ? ccc.text : '-',
+            cTu,
+            lucThu, tkChanged, tsNgay, tsThang,
+            isLinePhanNgam, isLinePhucNgam
+          });
+        }
+
+        const quaiThanInfo = getQuaiThanInfo(linesState, mainMeta.world, mainCC);
+        const theThanInfo = getTheThanInfo(mainCC, mainMeta.world);
+        const thanSat = getThanSatList(cal, mainChiSet, mainCC, quaiThanInfo, theThanInfo);
+
+        return {
+          cal, methodName, hasMoving,
+          mainName: HEX_NAMES[low][up].toUpperCase(),
+          mainPalace: `HỌ ${TRIGRAMS[mainMeta.palace].name.toUpperCase()}`,
+          rootHexName, rootHexTuong, mainTuong, changedTuong, phucAllList, phucList,
+          mainType: mainMeta.type, mainXung, mainHop,
+          changedName: hasMoving ? HEX_NAMES[cLow][cUp].toUpperCase() : 'QUẺ TĨNH',
+          changedPalace: hasMoving ? `HỌ ${TRIGRAMS[changedMeta.palace].name.toUpperCase()}` : '',
+          changedType: hasMoving ? changedMeta.type : '',
+          changedXung, changedHop,
+          ngamBadge,
+          mainLines: linesState, changedLines, rows, movingNotes, thanSat
+        };
+      }
+
+      /* =====================================================================
+       * 4. LOGO TRÒN XUYÊN SƠN DỊCH HỌC SĨ (INLINE SVG SẮC NÉT)
+       * ===================================================================== */
+      function buildDefaultLogoSVG(prefix = 'xs') {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+          <defs>
+            <path id="${prefix}TopArc" d="M 30,130 A 100,100 0 1,1 230,130" />
+            <path id="${prefix}BotArc" d="M 28,136 A 102,102 0 0,0 232,136" />
+          </defs>
+          <circle cx="130" cy="130" r="127" fill="#FFFFFF" stroke="#144D1B" stroke-width="5.5"/>
+          <circle cx="130" cy="130" r="118.5" fill="none" stroke="#144D1B" stroke-width="1.6" stroke-dasharray="16 3 48 2"/>
+          <!-- Núi thủy mặc xanh trên phải -->
+          <g opacity="0.82">
+            <circle cx="177" cy="68" r="9" fill="#DCE8D2"/>
+            <path d="M148 106 Q164 78 175 88 Q186 64 198 86 Q210 74 220 106 Z" fill="#6E9460"/>
+            <path d="M160 106 Q178 74 192 92 Q204 78 216 106 Z" fill="#2A5F26"/>
+          </g>
+          <!-- Núi thủy mặc xanh dưới trái -->
+          <g opacity="0.86">
+            <path d="M24 198 Q44 150 60 170 Q76 140 94 176 Q106 164 118 198 Z" fill="#6E9460"/>
+            <path d="M36 198 Q54 158 68 180 Q82 156 100 198 Z" fill="#245620"/>
+          </g>
+          <!-- Cành trúc trái trên -->
+          <g stroke="#1D511E" stroke-width="1.5" fill="#2A6926" opacity="0.9">
+            <path d="M28 112 Q46 92 66 78" fill="none"/>
+            <ellipse cx="44" cy="96" rx="7" ry="2" transform="rotate(-35 44 96)"/>
+            <ellipse cx="56" cy="84" rx="7" ry="2" transform="rotate(-20 56 84)"/>
+            <ellipse cx="42" cy="108" rx="6" ry="1.8" transform="rotate(-65 42 108)"/>
+          </g>
+          <!-- Khóm trúc phải dưới -->
+          <g stroke="#144D1B" stroke-width="2" fill="#286422" opacity="0.92">
+            <line x1="205" y1="200" x2="205" y2="146"/>
+            <line x1="215" y1="196" x2="220" y2="150"/>
+            <ellipse cx="195" cy="170" rx="9" ry="2.4" transform="rotate(-28 195 170)"/>
+            <ellipse cx="212" cy="164" rx="8" ry="2.2" transform="rotate(24 212 164)"/>
+            <ellipse cx="198" cy="154" rx="8" ry="2.1" transform="rotate(-35 198 154)"/>
+          </g>
+          <!-- Mây cuộn cổ -->
+          <path d="M38 132 c6-5 12-5 14 0 c3-3 8-2 8 2 c0 4-6 5-12 3" fill="none" stroke="#144D1B" stroke-width="1.4"/>
+          <path d="M196 132 c6-5 12-5 14 0 c3-3 8-2 8 2 c0 4-6 5-12 3" fill="none" stroke="#144D1B" stroke-width="1.4"/>
+          <!-- Chữ cong trên -->
+          <text font-family="'Be Vietnam Pro', sans-serif" font-size="13.2" font-weight="700" fill="#144D1B">
+            <textPath href="#${prefix}TopArc" startOffset="50%" text-anchor="middle">Kinh Dịch - Tử Vi - Năng Lượng Số</textPath>
+          </text>
+          <!-- Thư pháp trung tâm -->
+          <text x="130" y="122" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="33" fill="#144D1B">Xuyên Sơn</text>
+          <text x="130" y="156" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-weight="700" font-size="29" fill="#144D1B">dịch học sĩ</text>
+          <!-- Con dấu triện Thuận Phạm 川山 -->
+          <g transform="translate(113,172)">
+            <rect x="0" y="0" width="34" height="38" rx="4" fill="#FFFFFF" stroke="#144D1B" stroke-width="1.6"/>
+            <text x="17" y="11" text-anchor="middle" font-family="'Be Vietnam Pro', sans-serif" font-size="7.4" font-weight="700" fill="#144D1B">Thuận</text>
+            <text x="17" y="20" text-anchor="middle" font-family="'Be Vietnam Pro', sans-serif" font-size="7.4" font-weight="700" fill="#144D1B">Phạm</text>
+            <circle cx="17" cy="29.5" r="5.5" fill="none" stroke="#144D1B" stroke-width="1"/>
+            <text x="17" y="32" text-anchor="middle" font-size="6.2" font-weight="700" fill="#144D1B">川山</text>
+          </g>
+          <!-- Chữ cong dưới -->
+          <text font-family="'Be Vietnam Pro', sans-serif" font-size="14.5" font-weight="800" fill="#144D1B">
+            <textPath href="#${prefix}BotArc" startOffset="50%" text-anchor="middle">Zalo 0933.155.541</textPath>
+          </text>
+        </svg>`;
+      }
+
+      /* =====================================================================
+       * 5. TRẠNG THÁI, LƯU TRỮ & HIỂN THỊ
+       * ===================================================================== */
+      const LS_KEYS = {
+        logo: 'xs_v2_logo',
+        history: 'xs_v2_history',
+        settings: 'xs_v2_settings'
+      };
+
+      const defaultSettings = { showThacQuai: false, earthRule: 'than', daySwitch: 23 };
+      let settings = Object.assign({}, defaultSettings, loadJSON(LS_KEYS.settings, {}));
+      settings.showThacQuai = false;
+      settings.earthRule = 'than';
+      settings.daySwitch = 23;
+      try { localStorage.setItem(LS_KEYS.settings, JSON.stringify(settings)); } catch {}
+      let customLogo = localStorage.getItem(LS_KEYS.logo) || '';
+      let historyList = loadJSON(LS_KEYS.history, []);
+
+      let linesState = Array.from({ length: 6 }, () => ({ yang: 1, moving: 0 }));
+
+      let currentMethod = 'Gieo xu';
+      let tossStep = 0;
+      let lastResult = null;
+
+      function loadJSON(k, fb) {
+        try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; }
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(window.__xsToast);
+        window.__xsToast = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function setNowDatetime() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        document.getElementById('inputDatetime').value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      }
+
+      function renderLogos() {
+        document.getElementById('logoBtn').innerHTML = customLogo
+          ? `<img src="${customLogo}" alt="Logo Xuyên Sơn" />`
+          : buildDefaultLogoSVG('xsMain');
+        document.getElementById('drawerLogoPreview').innerHTML = customLogo
+          ? `<img src="${customLogo}" alt="Logo Xuyên Sơn" />`
+          : buildDefaultLogoSVG('xsDrawer');
+      }
+
+      function buildMiniLineBar(isYang, isMoving) {
+        const c = isMoving ? '#D61F1F' : '#1E59A7';
+        if (isYang) return `<svg width="46" height="10" viewBox="0 0 46 10"><rect x="1" y="2" width="44" height="6" rx="1" fill="${c}"/></svg>`;
+        return `<svg width="46" height="10" viewBox="0 0 46 10"><rect x="1" y="2" width="18" height="6" rx="1" fill="${c}"/><rect x="27" y="2" width="18" height="6" rx="1" fill="${c}"/></svg>`;
+      }
+
+      function renderLinesEditor() {
+        const wrap = document.getElementById('linesEditor');
+        let html = '';
+        for (let i = 5; i >= 0; i--) {
+          const l = linesState[i];
+          html += `
+            <div class="line-row">
+              <span class="line-name">Hào ${i + 1}</span>
+              <span class="line-bar-mini">${buildMiniLineBar(l.yang, l.moving)}</span>
+              <select class="select-ctrl line-select" data-idx="${i}" style="padding:6px 8px;font-size:12.5px;">
+                <option value="1" ${l.yang ? 'selected' : ''}>—— Dương</option>
+                <option value="0" ${!l.yang ? 'selected' : ''}>-- -- Âm</option>
+              </select>
+              <label class="dong-label">
+                <input type="checkbox" class="dong-check" data-idx="${i}" ${l.moving ? 'checked' : ''} />
+                <span>Động</span>
+              </label>
+            </div>
+          `;
+        }
+        wrap.innerHTML = html;
+        wrap.querySelectorAll('.line-select').forEach(el => el.addEventListener('change', e => {
+          linesState[Number(e.target.dataset.idx)].yang = e.target.value === '1' ? 1 : 0;
+          renderLinesEditor();
+          updateChart();
+        }));
+        wrap.querySelectorAll('.dong-check').forEach(el => el.addEventListener('change', e => {
+          linesState[Number(e.target.dataset.idx)].moving = e.target.checked ? 1 : 0;
+          renderLinesEditor();
+          updateChart();
+        }));
+      }
+
+      function buildHexSvg(lines, movingFlags, showMarker = true) {
+        const w = 96, h = 84;
+        const hasMv = showMarker && movingFlags.some(Boolean);
+        const ox = hasMv ? 4 : 12;
+        let out = '';
+        for (let i = 5; i >= 0; i--) {
+          const y = 6 + (5 - i) * 13;
+          const isMv = Boolean(movingFlags[i]);
+          const color = isMv ? '#D61F1F' : '#1E59A7';
+          if (lines[i].yang) {
+            out += `<rect x="${ox}" y="${y}" width="72" height="7.5" rx="1" fill="${color}"/>`;
+          } else {
+            out += `<rect x="${ox}" y="${y}" width="30" height="7.5" rx="1" fill="${color}"/>`;
+            out += `<rect x="${ox + 42}" y="${y}" width="30" height="7.5" rx="1" fill="${color}"/>`;
+          }
+          if (isMv && showMarker) {
+            out += `<text x="${ox + 82}" y="${y + 7}" text-anchor="middle" font-size="10" font-weight="800" fill="#C82020">${lines[i].yang ? 'O' : 'X'}</text>`;
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${out}</svg>`;
+      }
+
+      function renderMetaBadges(palaceText, typeText, isXung, isHop) {
+        let html = `<span>${palaceText}</span>`;
+        if (typeText) html += `<span class="hex-tag">${typeText}</span>`;
+        if (isXung) html += `<span class="hex-tag xung">Lục Xung</span>`;
+        if (isHop) html += `<span class="hex-tag hop">Lục Hợp</span>`;
+        return html;
+      }
+
+      const MAI_HOA_TRIGRAM_NAMES = {
+        1: 'Càn (Thiên)', 2: 'Đoài (Trạch)', 3: 'Ly (Hỏa)', 4: 'Chấn (Lôi)',
+        5: 'Tốn (Phong)', 6: 'Khảm (Thủy)', 7: 'Cấn (Sơn)', 8: 'Khôn (Địa)'
+      };
+      const MAI_HOA_BIT_TO_NUM = Object.fromEntries(Object.entries(TIEN_THIEN_TO_BIT).filter(([k]) => Number(k) >= 1 && Number(k) <= 8).map(([k,v]) => [v, Number(k)]));
+      function maiHoaRemainder(n, mod) { const r = n % mod; return r === 0 ? mod : r; }
+      function maiHoaHex(lines) {
+        const low = (lines[0].yang ? 1 : 0) | (lines[1].yang ? 2 : 0) | (lines[2].yang ? 4 : 0);
+        const up = (lines[3].yang ? 1 : 0) | (lines[4].yang ? 2 : 0) | (lines[5].yang ? 4 : 0);
+        const meta = PALACE_MAP[`${low}-${up}`];
+        const cc = getNapGiapArray(low, up);
+        return {
+          low, up,
+          name: (HEX_NAMES[low] && HEX_NAMES[low][up]) || 'Quẻ chưa định danh',
+          palaceText: meta ? `HỌ ${TRIGRAMS[meta.palace].name.toUpperCase()}` : '',
+          type: meta ? meta.type : '',
+          isXung: checkLucXung(cc),
+          isHop: checkLucHop(cc),
+          tuong: getHexTuong(low, up)
+        };
+      }
+      function updateMaiHoaTabPreview() {
+        const el = document.getElementById('mhTabTimePreview');
+        if (!el) return;
+        const dtVal = document.getElementById('inputDatetime').value;
+        const dateObj = dtVal ? new Date(dtVal) : new Date();
+        const cal = computeCalendar(dateObj, settings.daySwitch);
+        const lunarParts = cal.lunarStr.match(/^(\d{2})\/(\d{2})/);
+        const lDay = lunarParts ? Number(lunarParts[1]) : Number(cal.lunarStr.slice(0,2));
+        const lMonth = lunarParts ? Number(lunarParts[2]) : Number(cal.lunarStr.slice(3,5));
+        const lYear = Number(cal.lunarStr.split('/').pop());
+        const lYearChiIdx = ((lYear - 4) % 12 + 12) % 12;
+        const lYearCanIdx = ((lYear - 4) % 10 + 10) % 10;
+        const hNum = cal.hourChiIdx + 1;
+        el.innerHTML =
+          `<strong>Dương lịch:</strong> ${escapeHtml(cal.solarStr)}<br/>` +
+          `<strong>Âm lịch:</strong> ${escapeHtml(cal.lunarStr)} (Năm ${CAN[lYearCanIdx]} ${CHI[lYearChiIdx]})<br/>` +
+          `<strong>Chi số:</strong> Năm ${CHI[lYearChiIdx]} (${lYearChiIdx + 1}) • Tháng ${lMonth} • Ngày ${lDay} • Giờ ${CHI[cal.hourChiIdx]} (${hNum})`;
+      }
+
+      function renderMaiHoa(dateObj, question) {
+        const cal = computeCalendar(dateObj, settings.daySwitch);
+        const lunarParts = cal.lunarStr.match(/^(\d{2})\/(\d{2})/);
+        const lunarDay = lunarParts ? Number(lunarParts[1]) : Number(cal.lunarStr.slice(0,2));
+        const lunarMonth = lunarParts ? Number(lunarParts[2]) : Number(cal.lunarStr.slice(3,5));
+        const yearNum = ((Number(cal.lunarStr.split('/').pop()) - 4) % 12 + 12) % 12 + 1;
+        const hourNum = cal.hourChiIdx + 1;
+        const sumTop = yearNum + lunarMonth + lunarDay;
+        const sumBottom = sumTop + hourNum;
+        const upperNum = maiHoaRemainder(sumTop, 8);
+        const lowerNum = maiHoaRemainder(sumBottom, 8);
+        const movingLine = maiHoaRemainder(sumBottom, 6);
+        const upperBits = TIEN_THIEN_TO_BIT[upperNum];
+        const lowerBits = TIEN_THIEN_TO_BIT[lowerNum];
+        const mainLines = Array.from({length:6}, (_,i) => ({yang: i < 3 ? ((lowerBits >> i) & 1) : ((upperBits >> (i-3)) & 1), moving: i === movingLine-1 ? 1 : 0}));
+        const changedLines = mainLines.map(l => ({yang: l.moving ? 1-l.yang : l.yang, moving:0}));
+        const nuclearLines = [mainLines[1],mainLines[2],mainLines[3],mainLines[2],mainLines[3],mainLines[4]].map(l => ({yang:l.yang,moving:0}));
+        const main = maiHoaHex(mainLines), nuclear = maiHoaHex(nuclearLines), changed = maiHoaHex(changedLines);
+        const mainLowNum = MAI_HOA_BIT_TO_NUM[main.low], mainUpNum = MAI_HOA_BIT_TO_NUM[main.up];
+        const nucLowNum = MAI_HOA_BIT_TO_NUM[nuclear.low], nucUpNum = MAI_HOA_BIT_TO_NUM[nuclear.up];
+        const changedLowNum = MAI_HOA_BIT_TO_NUM[changed.low], changedUpNum = MAI_HOA_BIT_TO_NUM[changed.up];
+        const lunarYear = Number(cal.lunarStr.split('/').pop());
+        const lunarYearCanIdx = ((lunarYear - 4) % 10 + 10) % 10;
+        const lunarYearChiIdx = ((lunarYear - 4) % 12 + 12) % 12;
+        const lunarYearCanChi = `${CAN[lunarYearCanIdx]} ${CHI[lunarYearChiIdx]}`;
+        const detail = `Năm âm lịch ${lunarYear} (${lunarYearCanChi}), lấy Địa Chi ${CHI[lunarYearChiIdx]} = ${yearNum}; Tháng ${lunarMonth}; Ngày ${lunarDay}; Giờ ${CHI[cal.hourChiIdx]} = ${hourNum}.<br>`+
+          `Quẻ Thượng: ${yearNum} + ${lunarMonth} + ${lunarDay} = ${sumTop}; dư 8 là ${upperNum} (${MAI_HOA_TRIGRAM_NAMES[upperNum]}).<br>`+
+          `Quẻ Hạ: ${sumTop} + ${hourNum} = ${sumBottom}; dư 8 là ${lowerNum} (${MAI_HOA_TRIGRAM_NAMES[lowerNum]}).<br>`+
+          `Hào động: ${sumBottom} chia 6 dư ${sumBottom % 6} → Hào ${movingLine}.<br>`+
+          `Quẻ hỗ lấy các hào 2-3-4 làm quái dưới và hào 3-4-5 làm quái trên.` + (question ? `<br><strong>Câu hỏi:</strong> ${escapeHtml(question)}` : '');
+        document.getElementById('outSolar').textContent = cal.solarStr;
+        document.getElementById('outLunar').textContent = cal.lunarStr;
+        document.getElementById('outMethod').textContent = 'Mai Hoa Dịch Số';
+        document.getElementById('methodBadge').textContent = 'Mai Hoa • Theo thời gian';
+        document.getElementById('outTietKhi').textContent = cal.tietKhi;
+        document.getElementById('outTuanKhong').textContent = cal.tkNames;
+        document.getElementById('outNhatThan').innerHTML = `<span class="${EL_CLASS[cal.dayEl]}">${cal.dayLabel}</span>`;
+        document.getElementById('outNguyetLenh').innerHTML = `<span style="color:#C82020;font-weight:800;">${cal.monthLabel}</span>`;
+        document.getElementById('outNam').textContent = cal.yearLabel;
+        document.getElementById('outGio').textContent = cal.hourLabel;
+        const annotated = computeHexagram(mainLines, dateObj, 'Mai Hoa', settings);
+        Object.assign(annotated, {
+          isMaiHoa:true, question, nuclearName:nuclear.name.toUpperCase(), nuclearLines,
+          mainInfo: main, nuclearInfo: nuclear, changedInfo: changed,
+          mainLowNum, mainUpNum, nucLowNum, nucUpNum, changedLowNum, changedUpNum,
+          upperNum, lowerNum, yearNum, lunarYear, lunarYearCanChi, lunarMonth, lunarDay, hourNum,
+          movingLine, detail, mainName:main.name.toUpperCase(),
+          changedName:changed.name.toUpperCase(), mainLines, changedLines
+        });
+        const qw = document.getElementById('outQuestionWrap');
+        if (question) { qw.classList.remove('hidden'); document.getElementById('outQuestion').textContent = question; } else qw.classList.add('hidden');
+        document.querySelector('.hex-compare').classList.add('hidden');
+        document.querySelector('.table-wrap').classList.remove('hidden');
+        document.querySelector('.thansat-section').classList.remove('hidden');
+        document.getElementById('movingSummary').classList.remove('hidden');
+        document.getElementById('maiHuaResult').classList.remove('hidden');
+        const mvFlagsMH = mainLines.map(l => l.moving);
+        const put = (prefix, hex, lines, lowN, upN, mvFlags = [], showMarker = false) => {
+          document.getElementById(prefix+'Name').textContent = hex.name.toUpperCase();
+          document.getElementById(prefix+'Tuong').textContent = `Tượng: ${hex.tuong.text}`;
+          document.getElementById(prefix+'Svg').innerHTML = buildHexSvg(lines, mvFlags, showMarker);
+          document.getElementById(prefix+'Palace').innerHTML = renderMetaBadges(hex.palaceText, hex.type, hex.isXung, hex.isHop);
+          document.getElementById(prefix+'Meta').textContent = `Thượng: ${TRIGRAMS[hex.up].name} (${TRIGRAMS[hex.up].tuong} • ${upN}) • Hạ: ${TRIGRAMS[hex.low].name} (${TRIGRAMS[hex.low].tuong} • ${lowN})`;
+        };
+        put('mhMain', main, mainLines, mainLowNum, mainUpNum, mvFlagsMH, true);
+        put('mhNuclear', nuclear, nuclearLines, nucLowNum, nucUpNum, [], false);
+        put('mhChanged', changed, changedLines, changedLowNum, changedUpNum, mvFlagsMH, false);
+        lastResult = annotated;
+        renderSixLineDetails(annotated);
+      }
+
+      function buildTableLineBar(isYang, isMoving) {
+        const c = isMoving ? '#D61F1F' : '#1E59A7';
+        if (isYang) return `<svg width="36" height="8" viewBox="0 0 36 8"><rect x="0" y="1.5" width="36" height="5" rx="0.5" fill="${c}"/></svg>`;
+        return `<svg width="36" height="8" viewBox="0 0 36 8"><rect x="0" y="1.5" width="14.5" height="5" rx="0.5" fill="${c}"/><rect x="21.5" y="1.5" width="14.5" height="5" rx="0.5" fill="${c}"/></svg>`;
+      }
+
+      function renderSixLineDetails(res) {
+        const tbody = document.getElementById('lhTableBody');
+        let rHtml = '';
+        for (let i = 5; i >= 0; i--) {
+          const r = res.rows[i];
+          const rowCls = `${r.isMoving ? 'row-moving' : ''} ${r.tu === 'Thế' ? 'row-the' : ''}`;
+          const cTag = r.isLinePhanNgam
+            ? `<span class="mini-tag pn">PN</span>`
+            : (r.isLinePhucNgam ? `<span class="mini-tag phuc">PHỤC</span>` : '');
+          const cBar = res.hasMoving ? buildTableLineBar(res.changedLines[i].yang, false) : '-';
+          const phucTxt = `${escapeHtml(r.phucInfo.chi)}-${escapeHtml(r.phucInfo.el)}`;
+          rHtml += `
+            <tr class="${rowCls}">
+              <td class="cell-bar">${buildTableLineBar(r.isYang, r.isMoving)}</td>
+              <td class="cell-tu">${r.tu}</td>
+              <td class="col-main-bold" title="${escapeHtml(r.lucThanFull)}">${r.lucThan}</td>
+              <td class="col-main-bold">${r.canChi}</td>
+              <td class="${r.phucInfo.isHidden ? 'phuc-cell-hidden' : 'phuc-cell-present'}" title="${r.phucInfo.isHidden ? 'PHỤC THẦN (Ẩn/Khuyết ở quẻ chính)' : `Quẻ gốc ${escapeHtml(res.rootHexName)} (đã hiện ở quẻ chính)`} • Hào ${r.phucInfo.lineNum}: ${escapeHtml(r.phucInfo.lucThan)} ${escapeHtml(r.phucInfo.canChiFull)}${r.phucInfo.isTK ? ' (Tuần Không)' : ''} | Đối ứng ${escapeHtml(r.phucInfo.phiLucThan)} ${escapeHtml(r.phucInfo.phiCanChi)} • ${escapeHtml(r.phucInfo.phiPhucRel)}">${r.phucInfo.isHidden ? `<span class="${EL_CLASS[r.phucInfo.el]}" style="font-weight:700;">${phucTxt}</span>` : `<span>${phucTxt}</span>`}${r.phucInfo.isTK ? ' <span class="c-red">(K)</span>' : ''}</td>
+              <td class="${r.tkMain === 'K' ? 'c-red' : ''}">${r.tkMain}</td>
+              <td title="${res.hasMoving ? escapeHtml(r.cLucThanFull) : ''}">${r.cLucThan}</td>
+              <td>${r.cCanChi}${cTag}</td>
+              <td class="${r.tkChanged === 'K' ? 'c-red' : ''}">${r.tkChanged}</td>
+              <td>${r.lucThu}</td>
+              <td class="${r.cTu === 'Thế' ? 'cell-tu' : ''}">${r.cTu}</td>
+              <td class="cell-bar">${cBar}</td>
+              <td class="${(r.tsNgay === 'Tuyệt' || r.tsNgay === 'Tử') ? 'c-red' : ''}">${r.tsNgay}</td>
+              <td class="${(r.tsThang === 'Tuyệt' || r.tsThang === 'Tử') ? 'c-red' : ''}">${r.tsThang}</td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rHtml;
+
+        const mvBox = document.getElementById('movingSummary');
+        if (res.movingNotes.length) {
+          mvBox.classList.remove('hidden');
+          mvBox.innerHTML = res.movingNotes.join(' &nbsp;•&nbsp; ');
+        } else {
+          mvBox.classList.add('hidden');
+        }
+
+        document.getElementById('thanSatGrid').innerHTML = res.thanSat.map(s =>
+          `<div class="ts-item ${s.hit ? 'hit' : ''} ${s.wide ? 'ts-wide' : ''}"${s.title ? ` title="${escapeHtml(s.title)}"` : ''}><strong>${s.name}:</strong> ${escapeHtml(s.value)}</div>`
+        ).join('');
+      }
+
+      function setResultVisible(visible) {
+        document.getElementById('parchmentCard').classList.toggle('hidden', !visible);
+        document.getElementById('resultActions').classList.toggle('hidden', !visible);
+        document.getElementById('emptyResultState').classList.toggle('hidden', visible);
+        if (!visible) {
+          document.getElementById('methodBadge').textContent = 'Chờ lập quẻ';
+        }
+      }
+
+      function updateChart(forceShow = false) {
+        const shouldShow = forceShow === true;
+        if (!shouldShow && !lastResult) {
+          setResultVisible(false);
+          return;
+        }
+        setResultVisible(true);
+        const dtVal = document.getElementById('inputDatetime').value;
+        const dateObj = dtVal ? new Date(dtVal) : new Date();
+        const question = document.getElementById('inputQuestion').value.trim();
+        if (currentMethod === 'Mai Hoa') {
+          renderMaiHoa(dateObj, question);
+          return;
+        }
+        document.getElementById('maiHuaResult').classList.add('hidden');
+        document.querySelector('.table-wrap').classList.remove('hidden');
+        document.querySelector('.thansat-section').classList.remove('hidden');
+        document.getElementById('movingSummary').classList.remove('hidden');
+        document.querySelector('.hex-compare').classList.remove('hidden');
+
+        const res = computeHexagram(linesState, dateObj, currentMethod, settings);
+        res.question = question;
+        lastResult = res;
+
+        document.getElementById('outSolar').textContent = res.cal.solarStr;
+        document.getElementById('outLunar').textContent = res.cal.lunarStr;
+        let methodDisplay = res.methodName;
+        if (currentMethod === 'SĐT 10 số') {
+          const pRaw = document.getElementById('inputPhone').value.replace(/\D/g, '');
+          if (pRaw.length === 10) methodDisplay = `SĐT (${formatPhone10(pRaw)})`;
+        } else if (currentMethod === 'Họ & Tên') {
+          const nVal = document.getElementById('inputFullName').value.trim().replace(/\s+/g, ' ');
+          if (parseNameTokens(nVal).length >= 2) {
+            methodDisplay = `Họ & Tên (${nVal})`;
+          }
+        }
+        res.methodDisplay = methodDisplay;
+        document.getElementById('outMethod').textContent = `Lục hào - ${methodDisplay}`;
+        document.getElementById('methodBadge').textContent = `Lục Hào • ${res.methodName}`;
+
+        const qWrap = document.getElementById('outQuestionWrap');
+        if (question) { qWrap.classList.remove('hidden'); document.getElementById('outQuestion').textContent = question; }
+        else qWrap.classList.add('hidden');
+
+        document.getElementById('outTietKhi').textContent = res.cal.tietKhi;
+        document.getElementById('outTuanKhong').textContent = res.cal.tkNames;
+        document.getElementById('outNhatThan').innerHTML = `<span class="${EL_CLASS[res.cal.dayEl]}">${res.cal.dayLabel}</span>`;
+        document.getElementById('outNguyetLenh').innerHTML = `<span style="color:#C82020;font-weight:800;">${res.cal.monthLabel}</span>`;
+        document.getElementById('outNam').textContent = res.cal.yearLabel;
+        document.getElementById('outGio').textContent = res.cal.hourLabel;
+
+        const mvFlags = res.mainLines.map(l => l.moving);
+        document.getElementById('mainHexName').textContent = res.mainName;
+        document.getElementById('mainHexTuong').textContent = `Tượng: ${res.mainTuong.text}`;
+        document.getElementById('mainHexSvg').innerHTML = buildHexSvg(res.mainLines, mvFlags);
+        document.getElementById('mainHexMeta').innerHTML = renderMetaBadges(res.mainPalace, res.mainType, res.mainXung, res.mainHop);
+        document.getElementById('mainHexTrigram').textContent = res.mainTuong.trigramPair;
+
+        const changedCol = document.getElementById('changedHexCol');
+        if (res.hasMoving && res.changedTuong) {
+          changedCol.style.opacity = '1';
+          document.getElementById('changedHexName').textContent = res.changedName;
+          document.getElementById('changedHexTuong').textContent = `Tượng: ${res.changedTuong.text}`;
+          document.getElementById('changedHexSvg').innerHTML = buildHexSvg(res.changedLines, mvFlags, false);
+          document.getElementById('changedHexMeta').innerHTML = renderMetaBadges(res.changedPalace, res.changedType, res.changedXung, res.changedHop);
+          document.getElementById('changedHexTrigram').textContent = res.changedTuong.trigramPair;
+        } else {
+          changedCol.style.opacity = '0.5';
+          document.getElementById('changedHexName').textContent = 'QUẺ TĨNH';
+          document.getElementById('changedHexTuong').textContent = '';
+          document.getElementById('changedHexSvg').innerHTML = `<div style="height:84px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#7D7263;font-style:italic;">Không biến</div>`;
+          document.getElementById('changedHexMeta').innerHTML = '';
+          document.getElementById('changedHexTrigram').textContent = '';
+        }
+
+        const centerEl = document.getElementById('centerStatus');
+        let cHtml = '';
+        if (res.ngamBadge) {
+          cHtml += `<div class="status-badge ${res.ngamBadge.cls}">${res.ngamBadge.text}</div>`;
+        } else {
+          cHtml += `
+            <div class="status-neutral">
+              <div class="status-arrow">→</div>
+              <div class="status-muted-row">
+                <span>${res.hasMoving ? 'Không phản/phục ngâm' : 'Quẻ tĩnh'}</span>
+                <button type="button" id="centerInfoBtn" class="info-i-btn" title="Xem giải thích lý thuyết Phản Ngâm / Phục Ngâm">i</button>
+              </div>
+            </div>
+          `;
+        }
+        centerEl.innerHTML = cHtml;
+        const infoBtn = document.getElementById('centerInfoBtn');
+        if (infoBtn) infoBtn.addEventListener('click', () => openDrawer('theory'));
+
+        renderSixLineDetails(res);
+      }
+
+      /* =====================================================================
+       * 6. CANVAS 2D PNG EXPORT (2X RETINA = 2160px WIDTH)
+       * ===================================================================== */
+      function loadImg(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = src;
+        });
+      }
+
+      async function drawCircularLogo(ctx, lx, ly, logoSz, prefix) {
+        try {
+          const src = customLogo
+            ? customLogo
+            : URL.createObjectURL(new Blob([buildDefaultLogoSVG(prefix)], { type: 'image/svg+xml;charset=utf-8' }));
+          const img = await loadImg(src);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(lx + logoSz / 2, ly + logoSz / 2, logoSz / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(lx, ly, logoSz, logoSz);
+          ctx.drawImage(img, lx, ly, logoSz, logoSz);
+          ctx.restore();
+          if (!customLogo) URL.revokeObjectURL(src);
+        } catch (err) {
+          console.warn('Logo draw warning:', err);
+        }
+      }
+
+      function drawTableHexBar(ctx, cx, cy, isYang, isMoving) {
+        const bw = 40, bh = 5.5, gap = 8, halfW = (bw - gap) / 2;
+        ctx.fillStyle = isMoving ? '#D61F1F' : '#1E59A7';
+        if (isYang) {
+          ctx.fillRect(cx - bw / 2, cy - bh / 2, bw, bh);
+        } else {
+          ctx.fillRect(cx - bw / 2, cy - bh / 2, halfW, bh);
+          ctx.fillRect(cx + gap / 2, cy - bh / 2, halfW, bh);
+        }
+      }
+
+      function drawPhucCentered(ctx, cx, baselineY, phucInfo, isMoving, fontSpec, maxW) {
+        const baseTxt = `${phucInfo.chi}-${phucInfo.el}`;
+        const tkTxt = phucInfo.isTK ? ' (K)' : '';
+        ctx.font = fontSpec;
+        const baseW = ctx.measureText(baseTxt).width;
+        const tkW = tkTxt ? ctx.measureText(tkTxt).width : 0;
+        const totalW = baseW + tkW;
+        const scale = totalW > maxW ? (maxW / totalW) : 1;
+        const drawBaseW = baseW * scale;
+        const drawTkW = tkW * scale;
+        const startX = cx - (drawBaseW + drawTkW) / 2;
+
+        ctx.textAlign = 'left';
+        if (isMoving) {
+          ctx.fillStyle = '#D61F1F';
+        } else if (phucInfo.isHidden) {
+          ctx.fillStyle = EL_COLOR[phucInfo.el] || '#111111';
+        } else {
+          ctx.fillStyle = '#999999';
+        }
+        ctx.fillText(baseTxt, startX, baselineY, drawBaseW + 1);
+        if (tkTxt) {
+          ctx.fillStyle = '#D61F1F';
+          ctx.fillText(tkTxt, startX + drawBaseW, baselineY, drawTkW + 1);
+        }
+        ctx.textAlign = 'center';
+      }
+
+      function drawSixLineTableCanvas(ctx, res, tableX, startY, opts = {}) {
+        const colW = opts.colW || [48, 40, 88, 102, 106, 32, 88, 152, 32, 94, 40, 48, 81, 81];
+        const tableW = colW.reduce((a, b) => a + b, 0);
+        const hdrH = opts.hdrH || 32;
+        const rowH = opts.rowH || 35;
+        const hdrFont = opts.hdrFont || '800 12.2px "Be Vietnam Pro", sans-serif';
+        const bodyFontSize = opts.bodyFontSize || 12.8;
+        const headers = ['Hào', 'T/Ư', 'Lục Thân', 'Can Chi', 'Phục thần', 'TK', 'Lục Thân', 'Can Chi', 'TK', 'Lục Thú', 'T/Ư', 'Hào', 'TS Ngày', 'TS Tháng'];
+
+        let y = startY;
+        const tableTopY = y;
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(tableX, y, tableW, hdrH);
+        ctx.strokeStyle = '#888888';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(tableX, y);
+        ctx.lineTo(tableX + tableW, y);
+        ctx.moveTo(tableX, y + hdrH);
+        ctx.lineTo(tableX + tableW, y + hdrH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#111111';
+        ctx.font = hdrFont;
+        ctx.textAlign = 'center';
+        let xx = tableX;
+        headers.forEach((h, i) => {
+          ctx.fillText(h, xx + colW[i] / 2, y + hdrH / 2 + 4.5, colW[i] - 4);
+          xx += colW[i];
+        });
+        y += hdrH;
+
+        for (let i = 5; i >= 0; i--) {
+          const r = res.rows[i];
+          const cTag = r.isLinePhanNgam ? ' [PN]' : (r.isLinePhucNgam ? ' [PHỤC]' : '');
+          const cCanChiStr = r.cCanChi + cTag;
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(tableX, y, tableW, rowH);
+          if (!r.isMoving && r.phucInfo.isHidden) {
+            const px = tableX + colW[0] + colW[1] + colW[2] + colW[3];
+            ctx.fillStyle = '#FFF8EB';
+            ctx.fillRect(px + 1, y + 1, colW[4] - 2, rowH - 2);
+          }
+
+          const baselineY = y + rowH / 2 + 4.5;
+          const cy = y + rowH / 2;
+          xx = tableX;
+
+          const cells = [
+            { kind: 'mainBar' },
+            { txt: r.tu || '', role: 'tu' },
+            { txt: r.lucThan || '', role: 'mainBold' },
+            { txt: r.canChi || '', role: 'mainBold' },
+            { kind: 'phuc' },
+            { txt: r.tkMain || '', role: 'tk' },
+            { txt: r.cLucThan || '', role: 'changed' },
+            { txt: cCanChiStr, role: 'changed' },
+            { txt: r.tkChanged || '', role: 'tk' },
+            { txt: r.lucThu || '', role: 'normal' },
+            { txt: r.cTu || '', role: 'cTu' },
+            { kind: 'changedBar' },
+            { txt: r.tsNgay || '', role: 'ts' },
+            { txt: r.tsThang || '', role: 'ts' }
+          ];
+
+          cells.forEach((cell, ci) => {
+            const cx = xx + colW[ci] / 2;
+            const maxW = colW[ci] - 6;
+
+            if (cell.kind === 'mainBar') {
+              drawTableHexBar(ctx, cx, cy, r.isYang, r.isMoving);
+            } else if (cell.kind === 'changedBar') {
+              if (res.hasMoving) {
+                drawTableHexBar(ctx, cx, cy, res.changedLines[i].yang, false);
+              } else {
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#9CA3AF';
+                ctx.font = `600 ${bodyFontSize}px "Be Vietnam Pro", sans-serif`;
+                ctx.fillText('-', cx, baselineY, maxW);
+              }
+            } else if (cell.kind === 'phuc') {
+              const pWeight = (r.isMoving || r.phucInfo.isHidden) ? '700' : '400';
+              drawPhucCentered(
+                ctx, cx, baselineY, r.phucInfo, r.isMoving,
+                `${pWeight} ${bodyFontSize - 0.3}px "Be Vietnam Pro", sans-serif`, maxW
+              );
+            } else {
+              let fill = '#111111';
+              let weight = '600';
+              if (r.isMoving) {
+                fill = '#D61F1F';
+                weight = (cell.role === 'mainBold' || cell.role === 'tu' || (cell.role === 'tk' && cell.txt === 'K')) ? '800' : '600';
+              } else {
+                if (cell.role === 'tk') {
+                  if (cell.txt === 'K') { fill = '#D61F1F'; weight = '800'; }
+                  else { fill = '#999999'; weight = '500'; }
+                } else if (cell.role === 'ts' && (cell.txt === 'Tuyệt' || cell.txt === 'Tử')) {
+                  fill = '#C82020';
+                  weight = '700';
+                } else if ((cell.role === 'tu' || cell.role === 'cTu') && cell.txt === 'Thế') {
+                  fill = '#111111';
+                  weight = '700';
+                } else if (cell.role === 'changed' && !res.hasMoving) {
+                  fill = '#9CA3AF';
+                  weight = '500';
+                }
+              }
+              ctx.textAlign = 'center';
+              ctx.fillStyle = fill;
+              ctx.font = `${weight} ${bodyFontSize}px "Be Vietnam Pro", sans-serif`;
+              ctx.fillText(String(cell.txt), cx, baselineY, maxW);
+            }
+            xx += colW[ci];
+          });
+
+          y += rowH;
+          ctx.strokeStyle = i === 0 ? '#888888' : '#C7C7C7';
+          ctx.lineWidth = i === 0 ? 1.3 : 1;
+          ctx.beginPath();
+          ctx.moveTo(tableX, y);
+          ctx.lineTo(tableX + tableW, y);
+          ctx.stroke();
+        }
+
+        const mainDividerX = tableX + colW[0] + colW[1] + colW[2] + colW[3] + colW[4] + colW[5];
+        ctx.save();
+        ctx.strokeStyle = '#888888';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(mainDividerX, tableTopY);
+        ctx.lineTo(mainDividerX, y);
+        ctx.stroke();
+
+        const tsDividerX = mainDividerX + colW[6] + colW[7] + colW[8] + colW[9] + colW[10] + colW[11];
+        ctx.strokeStyle = '#D1D5DB';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(tsDividerX, tableTopY);
+        ctx.lineTo(tsDividerX, y);
+        ctx.stroke();
+        ctx.restore();
+
+        return y;
+      }
+
+      async function renderToCanvas(res) {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch {}
+        }
+        // Đồng bộ kích thước & tỉ lệ cố định cho TẤT CẢ phương pháp (1080×1048 → 2160×2096 px ở 2x để vừa đủ 5 hàng Thần Sát)
+        const W = 1080;
+        const H = 1048;
+        const padX = 24;
+        const tblColW = [48, 40, 88, 102, 106, 32, 88, 152, 32, 94, 40, 48, 81, 81];
+        const dpr = 2;
+
+        const hdrEndY = 196;
+        const topShift = hdrEndY - 138;
+        const midLineY = 494 + topShift;
+        const tableHeadingY = 526 + topShift;
+        const tableTopY = tableHeadingY + 18;
+        const tblHdrH = 32;
+        const tblRowH = 35;
+        const tableBotY = tableTopY + tblHdrH + 6 * tblRowH;
+        const footerLineY = 1012;
+        const footerTextY = footerLineY + 23;
+        const hdrShift = res.question ? 0 : 12;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const ink = '#111111', muted = '#5E5548', red = '#C82020', line = '#A6A6A6';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#BFC3C7';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(1, 1, W - 2, H - 2);
+
+        const center = (txt, y, font, color = ink, maxW) => {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = color;
+          ctx.font = font;
+          if (maxW) ctx.fillText(txt, W / 2, y, maxW);
+          else ctx.fillText(txt, W / 2, y);
+        };
+        const left = (txt, x, y, font, color = ink, maxW) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = color;
+          ctx.font = font;
+          if (maxW) ctx.fillText(txt, x, y, maxW);
+          else ctx.fillText(txt, x, y);
+        };
+        const drawSegmentedLine = (segs, x, y, basePx, minPx, weight, maxW, defaultLabelColor = ink) => {
+          ctx.textAlign = 'left';
+          let fontPx = basePx;
+          ctx.font = `${weight} ${fontPx}px "Be Vietnam Pro", sans-serif`;
+          const totalW = segs.reduce((acc, [l, v]) => acc + ctx.measureText(l + v).width, 0);
+          if (totalW > maxW) fontPx = Math.max(minPx, Math.floor(fontPx * maxW / totalW * 10) / 10);
+          ctx.font = `${weight} ${fontPx}px "Be Vietnam Pro", sans-serif`;
+          let tx = x;
+          segs.forEach(([label, val, color, lblColor]) => {
+            ctx.fillStyle = lblColor || defaultLabelColor;
+            ctx.fillText(label, tx, y);
+            tx += ctx.measureText(label).width;
+            ctx.fillStyle = color;
+            ctx.fillText(val, tx, y);
+            tx += ctx.measureText(val).width;
+          });
+        };
+
+        const logoSz = 112;
+        const lx = W - padX - logoSz;
+        const ly = 26;
+        const hdrMaxW = lx - padX - 16;
+        await drawCircularLogo(ctx, lx, ly, logoSz, res.isMaiHoa ? 'xsCanvasMH' : 'xsCanvas');
+
+        const titleText = res.isMaiHoa
+          ? 'XUYÊN SƠN DỊCH HỌC SỸ • MAI HOA DỊCH SỐ'
+          : 'XUYÊN SƠN DỊCH HỌC SỸ • LẬP QUẺ LỤC HÀO';
+        left(titleText, padX, 52 + hdrShift, '800 26px "Be Vietnam Pro", sans-serif', red, hdrMaxW);
+        left(`Ngày giờ gieo quẻ: ${res.cal.solarStr}   (Âm lịch: ${res.cal.lunarStr})`, padX, 86 + hdrShift, '800 18px "Be Vietnam Pro", sans-serif', ink, hdrMaxW);
+
+        const tuTruSegs = [
+          ['Giờ: ', res.cal.hourLabel, ink],
+          ['  •  Ngày: ', res.cal.dayLabel, EL_COLOR[res.cal.dayEl] || ink],
+          ['  •  Tháng: ', res.cal.monthLabel, '#C82020'],
+          ['  •  Năm: ', res.cal.yearLabel, ink]
+        ];
+        drawSegmentedLine(tuTruSegs, padX, 117 + hdrShift, 16.5, 12.5, 800, hdrMaxW, ink);
+
+        const metaMaxW = res.question ? hdrMaxW : (W - padX * 2);
+        if (res.isMaiHoa) {
+          left(`Tiết khí: ${res.cal.tietKhi}   •   Tuần Không: ${res.cal.tkNames}`, padX, 146 + hdrShift, '700 16.5px "Be Vietnam Pro", sans-serif', muted, metaMaxW);
+        } else {
+          const ppName = res.methodDisplay || res.methodName;
+          const lhMetaSegs = [
+            ['Tiết khí: ', res.cal.tietKhi, muted, muted],
+            ['   •   Tuần Không: ', res.cal.tkNames, '#C82020', muted],
+            ['   •   PP: ', ppName, ink, muted]
+          ];
+          drawSegmentedLine(lhMetaSegs, padX, 146 + hdrShift, 16, 12, 700, metaMaxW, muted);
+        }
+
+        if (res.question) {
+          left(`Câu hỏi: ${res.question.slice(0, 110)}`, padX, 176, '800 17px "Be Vietnam Pro", sans-serif', red, W - padX * 2);
+        }
+
+        ctx.strokeStyle = '#888888';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(padX, hdrEndY); ctx.lineTo(W - padX, hdrEndY); ctx.stroke();
+
+        const sats = (res.thanSat || []);
+        const tsCols = 4;
+
+        if (res.isMaiHoa) {
+          const sets = [
+            { title: 'QUẺ CHỦ', name: res.mainName, lines: res.mainLines, info: res.mainInfo, upN: res.mainUpNum, lowN: res.mainLowNum },
+            { title: 'QUẺ HỖ', name: res.nuclearName, lines: res.nuclearLines, info: res.nuclearInfo, upN: res.nucUpNum, lowN: res.nucLowNum },
+            { title: 'QUẺ BIẾN', name: res.changedName, lines: res.changedLines, info: res.changedInfo, upN: res.changedUpNum, lowN: res.changedLowNum }
+          ];
+          const centers = [196, 540, 884];
+          sets.forEach((q, i) => {
+            const cx = centers[i];
+            ctx.textAlign = 'center';
+            ctx.fillStyle = red; ctx.font = '800 20px "Be Vietnam Pro", sans-serif'; ctx.fillText(q.title, cx, 174 + topShift);
+            ctx.fillStyle = ink; ctx.font = '800 22px "Be Vietnam Pro", sans-serif'; ctx.fillText(q.name, cx, 206 + topShift, 310);
+            ctx.fillStyle = '#666666'; ctx.font = 'italic 700 14px "Be Vietnam Pro", sans-serif'; ctx.fillText(`Tượng: ${q.info.tuong.text}`, cx, 230 + topShift, 310);
+            for (let j = 5; j >= 0; j--) {
+              const yy = 244 + topShift + (5 - j) * 31, bw = 118;
+              const isMvLine = (i === 0 || i === 2) && Boolean(res.mainLines[j].moving);
+              ctx.fillStyle = isMvLine ? '#D61F1F' : '#1E59A7';
+              if (q.lines[j].yang) ctx.fillRect(cx - bw / 2, yy, bw, 17);
+              else { ctx.fillRect(cx - bw / 2, yy, 49, 17); ctx.fillRect(cx + 10, yy, 49, 17); }
+              if (i === 0 && q.lines[j].moving) {
+                ctx.textAlign = 'left';
+                ctx.font = '800 13.5px "Be Vietnam Pro", sans-serif';
+                ctx.fillText('HÀO ĐỘNG', cx + bw / 2 + 10, yy + 13.5);
+                ctx.textAlign = 'center';
+              }
+            }
+            const palLine = [q.info.palaceText, q.info.type, q.info.isXung ? 'Lục Xung' : '', q.info.isHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
+            ctx.fillStyle = red; ctx.font = '800 14.5px "Be Vietnam Pro", sans-serif'; ctx.fillText(palLine, cx, 448 + topShift, 310);
+            const triLine = `Thượng: ${TRIGRAMS[q.info.up].name} (${TRIGRAMS[q.info.up].tuong} • ${q.upN}) • Hạ: ${TRIGRAMS[q.info.low].name} (${TRIGRAMS[q.info.low].tuong} • ${q.lowN})`;
+            ctx.fillStyle = muted; ctx.font = '700 13px "Be Vietnam Pro", sans-serif'; ctx.fillText(triLine, cx, 472 + topShift, 315);
+          });
+
+          ctx.strokeStyle = line;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(padX, midLineY); ctx.lineTo(W - padX, midLineY); ctx.stroke();
+
+          left('BẢNG LỤC HÀO • AN LỤC THÂN, LỤC THÚ VÀ CÁC THÔNG TIN HÀO', padX, tableHeadingY, '800 18px "Be Vietnam Pro", sans-serif', red, W - padX * 2);
+          drawSixLineTableCanvas(ctx, res, padX, tableTopY, {
+            colW: tblColW,
+            hdrH: tblHdrH,
+            rowH: tblRowH,
+            hdrFont: '800 12.2px "Be Vietnam Pro", sans-serif',
+            bodyFontSize: 12.8
+          });
+
+          let mhTsTitleY, mhTsFirstRowY, mhTsRowH, mhTsFontPx;
+          if (res.movingNotes && res.movingNotes.length) {
+            const mvY = tableBotY + 20;
+            const plainMv = res.movingNotes.map(n => n.replace(/<[^>]+>/g, '')).join('  •  ');
+            left(plainMv, padX, mvY, '700 12.8px "Be Vietnam Pro", sans-serif', ink, W - padX * 2);
+            mhTsTitleY = 889;
+            mhTsFirstRowY = 911;
+            mhTsRowH = 21;
+            mhTsFontPx = 13.8;
+          } else {
+            mhTsTitleY = tableBotY + 26;
+            mhTsFirstRowY = mhTsTitleY + 24;
+            mhTsRowH = 24;
+            mhTsFontPx = 14.2;
+          }
+
+          const mhTsColW = (W - padX * 2) / tsCols;
+          left('THẦN SÁT', padX, mhTsTitleY, '800 18px "Be Vietnam Pro", sans-serif', red);
+          let mhCursor = 0;
+          sats.forEach(v => {
+            const span = v.wide ? 2 : 1;
+            const col = mhCursor % tsCols;
+            const row = Math.floor(mhCursor / tsCols);
+            const ung = (!v.noUngTag && v.hit) ? ' • ỨNG' : '';
+            left(`${v.name}: ${v.value}${ung}`, padX + col * mhTsColW, mhTsFirstRowY + row * mhTsRowH, `${v.hit ? '800' : '700'} ${mhTsFontPx}px "Be Vietnam Pro", sans-serif`, v.hit ? red : ink, mhTsColW * span - 10);
+            mhCursor += span;
+          });
+
+          ctx.strokeStyle = '#AAAAAA';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(padX, footerLineY); ctx.lineTo(W - padX, footerLineY); ctx.stroke();
+          center('Xuyên Sơn Dịch Học Sỹ • Kinh Dịch - Tử Vi - Năng Lượng Số', footerTextY, '700 15px "Be Vietnam Pro", sans-serif', '#666666');
+          return canvas;
+        }
+
+        const cLeft = 230, cMid = W / 2, cRight = 850;
+        const mvFlags = res.mainLines.map(l => l.moving);
+        const drawBars = (cx, lines, showMarker = true) => {
+          const bw = 118, bh = 17, step = 31;
+          for (let i = 5; i >= 0; i--) {
+            const yy = 244 + topShift + (5 - i) * step;
+            const mv = Boolean(mvFlags[i]);
+            ctx.fillStyle = mv ? '#D61F1F' : '#1E59A7';
+            if (lines[i].yang) {
+              ctx.fillRect(cx - bw / 2, yy, bw, bh);
+            } else {
+              ctx.fillRect(cx - bw / 2, yy, 49, bh);
+              ctx.fillRect(cx + 10, yy, 49, bh);
+            }
+            if (mv && showMarker) {
+              ctx.textAlign = 'left';
+              ctx.fillStyle = '#D61F1F';
+              ctx.font = '800 16px "Be Vietnam Pro", sans-serif';
+              ctx.fillText(lines[i].yang ? 'O' : 'X', cx + bw / 2 + 12, yy + 14.5);
+              ctx.textAlign = 'center';
+            }
+          }
+        };
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = red;
+        ctx.font = '800 20px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('QUẺ CHỦ', cLeft, 174 + topShift);
+        ctx.fillStyle = ink;
+        ctx.font = '800 22px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(res.mainName, cLeft, 206 + topShift, 340);
+        ctx.fillStyle = '#666666';
+        ctx.font = 'italic 700 14px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(`Tượng: ${res.mainTuong.text}`, cLeft, 230 + topShift, 350);
+        drawBars(cLeft, res.mainLines, true);
+        ctx.fillStyle = red;
+        ctx.font = '800 14.5px "Be Vietnam Pro", sans-serif';
+        const mainExtra = [res.mainPalace, res.mainType, res.mainXung ? 'Lục Xung' : '', res.mainHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
+        ctx.fillText(mainExtra, cLeft, 448 + topShift, 350);
+        ctx.fillStyle = muted;
+        ctx.font = '700 13px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(res.mainTuong.trigramPair, cLeft, 472 + topShift, 350);
+
+        const hexCenterY = 244 + topShift + (5 * 31 + 17) / 2;
+        if (res.ngamBadge) {
+          ctx.fillStyle = res.ngamBadge.cls === 'phan' ? '#FDEDEC' : (res.ngamBadge.cls === 'phuc' ? '#FEF5E7' : '#F4ECF7');
+          ctx.strokeStyle = res.ngamBadge.cls === 'phan' ? '#C0392B' : (res.ngamBadge.cls === 'phuc' ? '#D68910' : '#8E44AD');
+          ctx.lineWidth = 1.6;
+          const bw = 250, bh = 44;
+          ctx.fillRect(cMid - bw / 2, hexCenterY - bh / 2, bw, bh);
+          ctx.strokeRect(cMid - bw / 2, hexCenterY - bh / 2, bw, bh);
+          ctx.fillStyle = res.ngamBadge.cls === 'phan' ? '#A93226' : (res.ngamBadge.cls === 'phuc' ? '#B9770E' : '#6C3483');
+          ctx.font = '800 13px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(res.ngamBadge.text, cMid, hexCenterY + 5, bw - 12);
+        } else {
+          ctx.fillStyle = '#8B7D6B';
+          ctx.font = '800 32px "Be Vietnam Pro", sans-serif';
+          ctx.fillText('→', cMid, hexCenterY - 4);
+          ctx.font = '700 13.5px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(res.hasMoving ? 'Không phản/phục ngâm' : 'Quẻ tĩnh', cMid, hexCenterY + 22);
+        }
+
+        if (res.hasMoving && res.changedTuong) {
+          ctx.fillStyle = red;
+          ctx.font = '800 20px "Be Vietnam Pro", sans-serif';
+          ctx.fillText('QUẺ BIẾN', cRight, 174 + topShift);
+          ctx.fillStyle = ink;
+          ctx.font = '800 22px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(res.changedName, cRight, 206 + topShift, 340);
+          ctx.fillStyle = '#666666';
+          ctx.font = 'italic 700 14px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(`Tượng: ${res.changedTuong.text}`, cRight, 230 + topShift, 350);
+          drawBars(cRight, res.changedLines, false);
+          ctx.fillStyle = red;
+          ctx.font = '800 14.5px "Be Vietnam Pro", sans-serif';
+          const cExtra = [res.changedPalace, res.changedType, res.changedXung ? 'Lục Xung' : '', res.changedHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
+          ctx.fillText(cExtra, cRight, 448 + topShift, 350);
+          ctx.fillStyle = muted;
+          ctx.font = '700 13px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(res.changedTuong.trigramPair, cRight, 472 + topShift, 350);
+        } else {
+          ctx.fillStyle = '#7D7263';
+          ctx.font = '800 22px "Be Vietnam Pro", sans-serif';
+          ctx.fillText('QUẺ TĨNH', cRight, hexCenterY - 2);
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = 'italic 600 14px "Be Vietnam Pro", sans-serif';
+          ctx.fillText('Không có hào động', cRight, hexCenterY + 24);
+        }
+
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padX, midLineY); ctx.lineTo(W - padX, midLineY); ctx.stroke();
+
+        left('BẢNG LỤC HÀO • AN LỤC THÂN, LỤC THÚ VÀ CÁC THÔNG TIN HÀO', padX, tableHeadingY, '800 18px "Be Vietnam Pro", sans-serif', red, W - padX * 2);
+        drawSixLineTableCanvas(ctx, res, padX, tableTopY, {
+          colW: tblColW,
+          hdrH: tblHdrH,
+          rowH: tblRowH,
+          hdrFont: '800 12.2px "Be Vietnam Pro", sans-serif',
+          bodyFontSize: 12.8
+        });
+
+        let lhTsTitleY, lhTsFirstRowY, lhTsRowH, lhTsFontPx;
+        if (res.movingNotes.length) {
+          const mvY = tableBotY + 20;
+          const plainMv = res.movingNotes.map(n => n.replace(/<[^>]+>/g, '')).join('  •  ');
+          left(plainMv, padX, mvY, '700 12.8px "Be Vietnam Pro", sans-serif', ink, W - padX * 2);
+          lhTsTitleY = 889;
+          lhTsFirstRowY = 911;
+          lhTsRowH = 21;
+          lhTsFontPx = 13.8;
+        } else {
+          lhTsTitleY = tableBotY + 26;
+          lhTsFirstRowY = lhTsTitleY + 24;
+          lhTsRowH = 24;
+          lhTsFontPx = 14.2;
+        }
+
+        const tsW = (W - padX * 2) / tsCols;
+        left('THẦN SÁT', padX, lhTsTitleY, '800 18px "Be Vietnam Pro", sans-serif', red);
+        let lhCursor = 0;
+        sats.forEach(s => {
+          const span = s.wide ? 2 : 1;
+          const sx = padX + (lhCursor % tsCols) * tsW;
+          const sy = lhTsFirstRowY + Math.floor(lhCursor / tsCols) * lhTsRowH;
+          left(`${s.name}: ${s.value}`, sx, sy, `${s.hit ? '800' : '700'} ${lhTsFontPx}px "Be Vietnam Pro", sans-serif`, s.hit ? red : ink, tsW * span - 10);
+          lhCursor += span;
+        });
+
+        ctx.strokeStyle = '#AAAAAA';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padX, footerLineY); ctx.lineTo(W - padX, footerLineY); ctx.stroke();
+        center('Xuyên Sơn Dịch Học Sỹ • Kinh Dịch - Tử Vi - Năng Lượng Số • Zalo: 0933.155.541', footerTextY, '700 15px "Be Vietnam Pro", sans-serif', '#666666');
+
+        return canvas;
+      }
+
+      /* =====================================================================
+       * 7. XỬ LÝ SỰ KIỆN, GIEO XU, SERI TIỀN, CHỌN SỐ & DRAWER
+       * ===================================================================== */
+      const METHOD_LABELS = {
+        coin: 'Gieo xu',
+        seri: 'Seri tiền',
+        number: 'Chọn số',
+        maihua: 'Mai Hoa',
+        phone: 'SĐT 10 số',
+        name: 'Họ & Tên'
+      };
+      const METHOD_TO_TAB = {
+        'Gieo xu': 'coin',
+        'Seri tiền': 'seri',
+        'Chọn số': 'number',
+        'Mai Hoa': 'maihua',
+        'SĐT 10 số': 'phone',
+        'Họ & Tên': 'name'
+      };
+
+      function setActiveMethodTab(tab, forceShow = false) {
+        document.querySelectorAll('.tab-pill').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+        currentMethod = METHOD_LABELS[tab] || 'Gieo xu';
+        document.getElementById('linesEditor').classList.toggle('hidden', tab === 'maihua');
+        document.getElementById('btnCastHex').classList.toggle('hidden', tab === 'maihua');
+        if (tab === 'maihua') updateMaiHoaTabPreview();
+        if (tab === 'phone') updatePhonePreview();
+        if (tab === 'name') updateNamePreview();
+        if (forceShow || lastResult) updateChart(forceShow);
+      }
+
+      function tossCoinForLine(lineIdx) {
+        const faces = [Math.random() < 0.5, Math.random() < 0.5, Math.random() < 0.5];
+        const sum = faces.reduce((acc, isSap) => acc + (isSap ? 3 : 2), 0);
+        ['coin1', 'coin2', 'coin3'].forEach((id, i) => {
+          const el = document.getElementById(id);
+          el.classList.remove('spinning');
+          void el.offsetWidth;
+          el.classList.add('spinning');
+          el.querySelector('.coin-mark').textContent = faces[i] ? 'Sấp' : 'Ngửa';
+        });
+
+        let desc = '';
+        if (sum === 9) { linesState[lineIdx] = { yang: 1, moving: 1 }; desc = 'Tổng 9 → Lão Dương (O Động)'; }
+        else if (sum === 8) { linesState[lineIdx] = { yang: 0, moving: 0 }; desc = 'Tổng 8 → Thiếu Âm (-- tĩnh)'; }
+        else if (sum === 7) { linesState[lineIdx] = { yang: 1, moving: 0 }; desc = 'Tổng 7 → Thiếu Dương (— tĩnh)'; }
+        else { linesState[lineIdx] = { yang: 0, moving: 1 }; desc = 'Tổng 6 → Lão Âm (X Động)'; }
+
+        renderLinesEditor();
+        updateChart(true);
+        return desc;
+      }
+
+      function applyFromTrigrams(upNum, lowNum, movingNum) {
+        const upBits = TIEN_THIEN_TO_BIT[upNum];
+        const lowBits = TIEN_THIEN_TO_BIT[lowNum];
+        for (let i = 0; i < 3; i++) linesState[i] = { yang: (lowBits >> i) & 1, moving: (i + 1) === movingNum ? 1 : 0 };
+        for (let i = 0; i < 3; i++) linesState[i + 3] = { yang: (upBits >> i) & 1, moving: (i + 4) === movingNum ? 1 : 0 };
+        renderLinesEditor();
+        updateChart(true);
+      }
+
+      function getCurrentHourNum() {
+        const val = document.getElementById('inputDatetime').value;
+        const d = val ? new Date(val) : new Date();
+        return Math.floor((d.getHours() + 1) / 2) % 12 + 1;
+      }
+
+      function updateSeriPreview() {
+        const raw = document.getElementById('inputSeri').value.replace(/\D/g, '');
+        const box = document.getElementById('seriBreakdown');
+        if (raw.length < 2) {
+          box.textContent = 'Nhập ít nhất 2 chữ số để xem công thức tách Thượng / Hạ / Hào động.';
+          return null;
+        }
+        const mid = Math.floor(raw.length / 2);
+        const s1 = raw.slice(0, mid);
+        const s2 = raw.slice(mid);
+        const sum1 = s1.split('').reduce((a, b) => a + Number(b), 0);
+        const sum2 = s2.split('').reduce((a, b) => a + Number(b), 0);
+        const addHr = document.getElementById('seriAddHour').checked;
+        const hr = addHr ? getCurrentHourNum() : 0;
+        const total = sum1 + sum2 + hr;
+        const upNum = sum1 % 8 === 0 ? 8 : sum1 % 8;
+        const lowNum = sum2 % 8 === 0 ? 8 : sum2 % 8;
+        const movNum = total % 6 === 0 ? 6 : total % 6;
+        box.innerHTML = `Nửa đầu (${s1}) = <strong>${sum1}</strong> % 8 → <strong>${upNum} (${TRIGRAMS[TIEN_THIEN_TO_BIT[upNum]].name})</strong><br/>`
+          + `Nửa sau (${s2}) = <strong>${sum2}</strong> % 8 → <strong>${lowNum} (${TRIGRAMS[TIEN_THIEN_TO_BIT[lowNum]].name})</strong><br/>`
+          + `Hào động: (${sum1}+${sum2}${addHr ? '+' + hr : ''}) = <strong>${total}</strong> % 6 → <strong>Hào ${movNum}</strong>`;
+        return { upNum, lowNum, movNum };
+      }
+
+      function updateNumPreview() {
+        const n1 = parseInt(document.getElementById('inputNum1').value, 10);
+        const n2 = parseInt(document.getElementById('inputNum2').value, 10);
+        const n3Raw = document.getElementById('inputNum3').value.trim();
+        const box = document.getElementById('numBreakdown');
+        if (isNaN(n1) || isNaN(n2)) {
+          box.textContent = 'Quy ước Tiên Thiên: 1 Càn, 2 Đoài, 3 Ly, 4 Chấn, 5 Tốn, 6 Khảm, 7 Cấn, 8/0 Khôn.';
+          return null;
+        }
+        const upNum = n1 % 8 === 0 ? 8 : n1 % 8;
+        const lowNum = n2 % 8 === 0 ? 8 : n2 % 8;
+        const addHr = document.getElementById('numAddHour').checked;
+        const hr = (n3Raw === '' && addHr) ? getCurrentHourNum() : 0;
+        const total = n3Raw !== '' ? parseInt(n3Raw, 10) : (n1 + n2 + hr);
+        const movNum = total % 6 === 0 ? 6 : total % 6;
+        box.innerHTML = `Thượng: ${n1} % 8 → <strong>${TRIGRAMS[TIEN_THIEN_TO_BIT[upNum]].name}</strong> • Hạ: ${n2} % 8 → <strong>${TRIGRAMS[TIEN_THIEN_TO_BIT[lowNum]].name}</strong> • Động: <strong>Hào ${movNum}</strong>`;
+        return { upNum, lowNum, movNum };
+      }
+
+      function formatPhone10(raw) {
+        return `${raw.slice(0, 4)}.${raw.slice(4, 7)}.${raw.slice(7, 10)}`;
+      }
+
+      function updatePhonePreview() {
+        const raw = document.getElementById('inputPhone').value.replace(/\D/g, '');
+        const box = document.getElementById('phoneBreakdown');
+        if (!raw.length) {
+          box.textContent = 'Nhập đủ 10 chữ số điện thoại để xem công thức tách Thượng / Hạ / Hào động.';
+          return null;
+        }
+        if (raw.length !== 10) {
+          box.innerHTML = `Đã nhập <strong>${raw.length}/10</strong> chữ số (${escapeHtml(raw)}). Vui lòng nhập đủ <strong>10 chữ số</strong>.`;
+          return null;
+        }
+        const splitMode = document.getElementById('phoneSplit').value;
+        let sUp, sLow, upLbl, lowLbl;
+        if (splitMode === '4-6') {
+          sUp = raw.slice(0, 4); sLow = raw.slice(4);
+          upLbl = '4 số đầu'; lowLbl = '6 số cuối';
+        } else if (splitMode === '6-4') {
+          sUp = raw.slice(0, 6); sLow = raw.slice(6);
+          upLbl = '6 số đầu'; lowLbl = '4 số cuối';
+        } else if (splitMode === '5-5-rev') {
+          sUp = raw.slice(5); sLow = raw.slice(0, 5);
+          upLbl = '5 số cuối'; lowLbl = '5 số đầu';
+        } else {
+          sUp = raw.slice(0, 5); sLow = raw.slice(5);
+          upLbl = '5 số đầu'; lowLbl = '5 số cuối';
+        }
+        const sumUp = sUp.split('').reduce((a, b) => a + Number(b), 0);
+        const sumLow = sLow.split('').reduce((a, b) => a + Number(b), 0);
+        const addHr = document.getElementById('phoneAddHour').checked;
+        const hr = addHr ? getCurrentHourNum() : 0;
+        const total = sumUp + sumLow + hr;
+        const upNum = sumUp % 8 === 0 ? 8 : sumUp % 8;
+        const lowNum = sumLow % 8 === 0 ? 8 : sumLow % 8;
+        const movNum = total % 6 === 0 ? 6 : total % 6;
+        const upBits = TIEN_THIEN_TO_BIT[upNum];
+        const lowBits = TIEN_THIEN_TO_BIT[lowNum];
+        const hexTitle = (HEX_NAMES[lowBits] && HEX_NAMES[lowBits][upBits]) || '';
+        box.innerHTML =
+          `SĐT: <strong>${formatPhone10(raw)}</strong><br/>` +
+          `Thượng (${upLbl} ${sUp}) = <strong>${sumUp}</strong> % 8 → <strong>${upNum} (${TRIGRAMS[upBits].name})</strong><br/>` +
+          `Hạ (${lowLbl} ${sLow}) = <strong>${sumLow}</strong> % 8 → <strong>${lowNum} (${TRIGRAMS[lowBits].name})</strong><br/>` +
+          `Hào động: (${sumUp}+${sumLow}${addHr ? '+' + hr : ''}) = <strong>${total}</strong> % 6 → <strong>Hào ${movNum}</strong>` +
+          (hexTitle ? `<br/>Quẻ chủ: <strong>${hexTitle}</strong> (Hào ${movNum} động)` : '');
+        return { upNum, lowNum, movNum, formatted: formatPhone10(raw) };
+      }
+
+      function normalizeViText(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'D')
+          .toUpperCase();
+      }
+
+      function parseNameTokens(rawInput) {
+        return String(rawInput || '')
+          .trim()
+          .split(/\s+/)
+          .map(orig => ({
+            orig: orig.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '') || orig,
+            norm: normalizeViText(orig).replace(/[^A-Z]/g, '')
+          }))
+          .filter(t => t.norm.length > 0);
+      }
+
+      function getNameSplitIdx(wordCount, splitMode) {
+        if (splitMode === 'ho-vs-rest') return 1;
+        if (splitMode === 'rest-vs-ten') return wordCount - 1;
+        return Math.floor(wordCount / 2);
+      }
+
+      function scoreWord(word, mode) {
+        const chars = word.split('');
+        if (mode === 'count') {
+          return { sum: chars.length, detail: `${chars.length} ký tự` };
+        }
+        const vals = chars.map(ch => {
+          const idx = ch.charCodeAt(0) - 65;
+          return mode === 'alpha' ? (idx + 1) : ((idx % 9) + 1);
+        });
+        return { sum: vals.reduce((a, b) => a + b, 0), detail: vals.join('+') };
+      }
+
+      function formatNamePartDetail(tokens, scored, mode) {
+        if (mode === 'count') {
+          if (tokens.length === 1) return `${scored[0].sum} ký tự`;
+          return tokens.map((t, i) => `${t.orig}(${scored[i].sum})`).join(' + ') + ` = ${scored.reduce((a, b) => a + b.sum, 0)} ký tự`;
+        }
+        return tokens.length <= 2
+          ? tokens.map((t, i) => `${t.norm}(${scored[i].detail}=${scored[i].sum})`).join(' + ')
+          : tokens.map(t => t.orig).join(' ');
+      }
+
+      function updateNamePreview() {
+        const rawInput = document.getElementById('inputFullName').value.trim().replace(/\s+/g, ' ');
+        const box = document.getElementById('nameBreakdown');
+        if (!rawInput) {
+          box.textContent = 'Nhập tối thiểu 2 tiếng (ví dụ: Nguyễn Trần Hoàng Anh, Nguyễn Văn A) để đếm số tiếng và số ký tự lập quẻ.';
+          return null;
+        }
+        const tokens = parseNameTokens(rawInput);
+        if (tokens.length < 2) {
+          box.innerHTML = `Cần nhập tối thiểu <strong>2 tiếng</strong> để tách Thượng quái và Hạ quái (hiện có ${tokens.length} tiếng).`;
+          return null;
+        }
+        const mode = document.getElementById('nameMode').value;
+        const split = document.getElementById('nameSplit').value;
+        const splitIdx = getNameSplitIdx(tokens.length, split);
+        const upTokens = tokens.slice(0, splitIdx);
+        const lowTokens = tokens.slice(splitIdx);
+        const dispUp = upTokens.map(t => t.orig).join(' ');
+        const dispLow = lowTokens.map(t => t.orig).join(' ');
+
+        const upScored = upTokens.map(t => scoreWord(t.norm, mode));
+        const lowScored = lowTokens.map(t => scoreWord(t.norm, mode));
+        const sumUp = upScored.reduce((a, b) => a + b.sum, 0);
+        const sumLow = lowScored.reduce((a, b) => a + b.sum, 0);
+        const addHr = document.getElementById('nameAddHour').checked;
+        const hr = addHr ? getCurrentHourNum() : 0;
+        const total = sumUp + sumLow + hr;
+        const upNum = sumUp % 8 === 0 ? 8 : sumUp % 8;
+        const lowNum = sumLow % 8 === 0 ? 8 : sumLow % 8;
+        const movNum = total % 6 === 0 ? 6 : total % 6;
+        const upBits = TIEN_THIEN_TO_BIT[upNum];
+        const lowBits = TIEN_THIEN_TO_BIT[lowNum];
+        const hexTitle = (HEX_NAMES[lowBits] && HEX_NAMES[lowBits][upBits]) || '';
+        const upDetail = formatNamePartDetail(upTokens, upScored, mode);
+        const lowDetail = formatNamePartDetail(lowTokens, lowScored, mode);
+        const splitNote = (split === 'half' && tokens.length % 2 === 1)
+          ? `lẻ → ${upTokens.length} tiếng Thượng / ${lowTokens.length} tiếng Hạ`
+          : `${upTokens.length} tiếng Thượng / ${lowTokens.length} tiếng Hạ`;
+        const upCalcHtml = (mode === 'count')
+          ? `<span style="opacity:.9;">${escapeHtml(upDetail)}</span>`
+          : `<span style="opacity:.9;">${escapeHtml(upDetail)}</span> = <strong>${sumUp}</strong>`;
+        const lowCalcHtml = (mode === 'count')
+          ? `<span style="opacity:.9;">${escapeHtml(lowDetail)}</span>`
+          : `<span style="opacity:.9;">${escapeHtml(lowDetail)}</span> = <strong>${sumLow}</strong>`;
+        box.innerHTML =
+          `Tổng: <strong>${tokens.length} tiếng</strong> (${splitNote})<br/>` +
+          `Thượng (${escapeHtml(dispUp)}): ${upCalcHtml} % 8 → <strong>${upNum} (${TRIGRAMS[upBits].name})</strong><br/>` +
+          `Hạ (${escapeHtml(dispLow)}): ${lowCalcHtml} % 8 → <strong>${lowNum} (${TRIGRAMS[lowBits].name})</strong><br/>` +
+          `Hào động: (${sumUp}+${sumLow}${addHr ? '+' + hr : ''}) = <strong>${total}</strong> % 6 → <strong>Hào ${movNum}</strong>` +
+          (hexTitle ? `<br/>Quẻ chủ: <strong>${hexTitle}</strong> (Hào ${movNum} động)` : '');
+        return { upNum, lowNum, movNum, fullName: rawInput };
+      }
+
+      function openDrawer(tab = 'history') {
+        document.getElementById('drawerOverlay').classList.add('open');
+        document.querySelectorAll('.dtab-btn').forEach(b => b.classList.toggle('active', b.dataset.dtab === tab));
+        ['history', 'settings', 'theory'].forEach(t => document.getElementById(`dtab-${t}`).classList.toggle('hidden', t !== tab));
+      }
+      function closeDrawer() { document.getElementById('drawerOverlay').classList.remove('open'); }
+
+      function saveHistory() {
+        if (!lastResult) return;
+        historyList.unshift({
+          id: Date.now(),
+          datetime: document.getElementById('inputDatetime').value,
+          question: document.getElementById('inputQuestion').value.trim(),
+          method: currentMethod,
+          lines: JSON.parse(JSON.stringify(linesState)),
+          meta: {
+            seri: document.getElementById('inputSeri').value,
+            seriAddHour: document.getElementById('seriAddHour').checked,
+            num1: document.getElementById('inputNum1').value,
+            num2: document.getElementById('inputNum2').value,
+            num3: document.getElementById('inputNum3').value,
+            numAddHour: document.getElementById('numAddHour').checked,
+            phone: document.getElementById('inputPhone').value,
+            phoneSplit: document.getElementById('phoneSplit').value,
+            phoneAddHour: document.getElementById('phoneAddHour').checked,
+            fullName: document.getElementById('inputFullName').value,
+            nameMode: document.getElementById('nameMode').value,
+            nameSplit: document.getElementById('nameSplit').value,
+            nameAddHour: document.getElementById('nameAddHour').checked
+          },
+          title: lastResult.isMaiHoa ? `${lastResult.mainName} • Hỗ: ${lastResult.nuclearName} → ${lastResult.changedName}` : `${lastResult.mainName}${lastResult.hasMoving ? ' → ' + lastResult.changedName : ''}`,
+          solar: lastResult.cal.solarStr
+        });
+        historyList = historyList.slice(0, 50);
+        localStorage.setItem(LS_KEYS.history, JSON.stringify(historyList));
+        window.dispatchEvent(new Event('xs-history-changed'));
+        renderHistory();
+      }
+
+      function renderHistory() {
+        document.getElementById('historyCount').textContent = historyList.length;
+        const wrap = document.getElementById('historyList');
+        if (!historyList.length) {
+          wrap.innerHTML = `<div style="color:#94A3B8;text-align:center;padding:12px 0;">Chưa có quẻ nào được lưu.</div>`;
+          return;
+        }
+        wrap.innerHTML = historyList.map(h => `
+          <div class="history-item">
+            <button type="button" class="history-load" data-id="${h.id}">
+              <div style="font-weight:700;color:#FBD38D;font-size:12px;">${escapeHtml(h.title)}</div>
+              <div style="font-size:11px;color:#94A3B8;">${escapeHtml(h.solar)} • ${escapeHtml(h.method)}</div>
+              ${h.question ? `<div style="font-size:11px;color:#CBD5E1;font-style:italic;">"${escapeHtml(h.question)}"</div>` : ''}
+            </button>
+            <button type="button" class="history-del" data-del="${h.id}" title="Xóa">✕</button>
+          </div>
+        `).join('');
+        wrap.querySelectorAll('.history-load').forEach(b => b.addEventListener('click', () => {
+          const item = historyList.find(x => x.id === Number(b.dataset.id));
+          if (!item) return;
+          document.getElementById('inputDatetime').value = item.datetime;
+          document.getElementById('inputQuestion').value = item.question;
+          linesState = JSON.parse(JSON.stringify(item.lines));
+          currentMethod = item.method;
+          const tab = METHOD_TO_TAB[item.method] || 'coin';
+          if (item.meta) {
+            if (item.meta.seri !== undefined) document.getElementById('inputSeri').value = item.meta.seri;
+            if (typeof item.meta.seriAddHour === 'boolean') document.getElementById('seriAddHour').checked = item.meta.seriAddHour;
+            if (item.meta.num1 !== undefined) document.getElementById('inputNum1').value = item.meta.num1;
+            if (item.meta.num2 !== undefined) document.getElementById('inputNum2').value = item.meta.num2;
+            if (item.meta.num3 !== undefined) document.getElementById('inputNum3').value = item.meta.num3;
+            if (typeof item.meta.numAddHour === 'boolean') document.getElementById('numAddHour').checked = item.meta.numAddHour;
+            if (item.meta.phone !== undefined) document.getElementById('inputPhone').value = item.meta.phone;
+            if (item.meta.phoneSplit) document.getElementById('phoneSplit').value = item.meta.phoneSplit;
+            if (typeof item.meta.phoneAddHour === 'boolean') document.getElementById('phoneAddHour').checked = item.meta.phoneAddHour;
+            if (item.meta.fullName !== undefined) document.getElementById('inputFullName').value = item.meta.fullName;
+            if (item.meta.nameMode) document.getElementById('nameMode').value = item.meta.nameMode;
+            if (item.meta.nameSplit) document.getElementById('nameSplit').value = item.meta.nameSplit;
+            if (typeof item.meta.nameAddHour === 'boolean') document.getElementById('nameAddHour').checked = item.meta.nameAddHour;
+          }
+          if (tab === 'seri') updateSeriPreview();
+          if (tab === 'number') updateNumPreview();
+          document.querySelectorAll('.tab-pill').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+          document.querySelectorAll('.tab-panel').forEach(x => x.classList.toggle('hidden', x.id !== `tab-${tab}`));
+          document.getElementById('linesEditor').classList.toggle('hidden', tab === 'maihua');
+          document.getElementById('btnCastHex').classList.toggle('hidden', tab === 'maihua');
+          if (tab === 'maihua') updateMaiHoaTabPreview();
+          if (tab === 'phone') updatePhonePreview();
+          if (tab === 'name') updateNamePreview();
+          renderLinesEditor();
+          updateChart(true);
+          closeDrawer();
+          showToast('Đã nạp lại quẻ từ lịch sử.');
+        }));
+        wrap.querySelectorAll('.history-del').forEach(b => b.addEventListener('click', () => {
+          historyList = historyList.filter(x => x.id !== Number(b.dataset.del));
+          localStorage.setItem(LS_KEYS.history, JSON.stringify(historyList));
+          window.dispatchEvent(new Event('xs-history-changed'));
+          renderHistory();
+        }));
+      }
+
+      function renderTestCases() {
+        const wrap = document.getElementById('testCasesWrap');
+        wrap.innerHTML = TEST_CASES.map((tc, idx) => `
+          <button type="button" class="testcase-btn" data-tc="${idx}">
+            ${tc.label}
+            <span class="testcase-exp">⇒ ${tc.expected}</span>
+          </button>
+        `).join('');
+        wrap.querySelectorAll('.testcase-btn').forEach(b => b.addEventListener('click', () => {
+          const tc = TEST_CASES[Number(b.dataset.tc)];
+          linesState = JSON.parse(JSON.stringify(tc.lines));
+          currentMethod = 'Gieo xu';
+          renderLinesEditor();
+          updateChart(true);
+          closeDrawer();
+          showToast(`Đã lập: ${tc.expected}`);
+        }));
+      }
+
+      /* =====================================================================
+       * 8. GẮN SỰ KIỆN & KHỞI TẠO
+       * ===================================================================== */
+      document.getElementById('openDrawerBtn').addEventListener('click', () => openDrawer('history'));
+      document.getElementById('openTheoryBtn').addEventListener('click', () => openDrawer('theory'));
+      document.getElementById('logoBtn').addEventListener('click', () => openDrawer('settings'));
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+      document.querySelectorAll('.dtab-btn').forEach(b => b.addEventListener('click', () => openDrawer(b.dataset.dtab)));
+
+      document.getElementById('btnNow').addEventListener('click', () => { setNowDatetime(); updateMaiHoaTabPreview(); updatePhonePreview(); updateNamePreview(); updateChart(); showToast('Đã cập nhật giờ hiện tại (UTC+7).'); });
+      document.getElementById('inputDatetime').addEventListener('change', () => { updateMaiHoaTabPreview(); updateChart(); updateSeriPreview(); updateNumPreview(); updatePhonePreview(); updateNamePreview(); });
+      document.getElementById('inputQuestion').addEventListener('input', () => updateChart());
+
+      document.querySelectorAll('.tab-pill').forEach(b => b.addEventListener('click', () => setActiveMethodTab(b.dataset.tab)));
+
+      document.getElementById('btnTossOne').addEventListener('click', () => {
+        if (tossStep >= 6) tossStep = 0;
+        const desc = tossCoinForLine(tossStep);
+        tossStep++;
+        document.getElementById('coinStatus').innerHTML = `Vừa gieo <strong style="color:#F5B041;">Hào ${tossStep}</strong>: ${desc} (${tossStep}/6 hào).`;
+        document.getElementById('tossBtnLabel').textContent = tossStep < 6 ? `GIEO XU HÀO ${tossStep + 1}` : 'GIEO LẠI TỪ HÀO 1';
+      });
+      document.getElementById('btnTossAll').addEventListener('click', () => {
+        for (let i = 0; i < 6; i++) tossCoinForLine(i);
+        tossStep = 6;
+        document.getElementById('coinStatus').innerHTML = `Đã gieo nhanh đủ <strong style="color:#58D68D;">6/6 hào</strong>!`;
+        document.getElementById('tossBtnLabel').textContent = 'GIEO LẠI TỪ HÀO 1';
+      });
+      document.getElementById('btnResetCoins').addEventListener('click', () => {
+        tossStep = 0;
+        linesState = Array.from({ length: 6 }, () => ({ yang: 1, moving: 0 }));
+        lastResult = null;
+        renderLinesEditor();
+        setResultVisible(false);
+        document.getElementById('coinStatus').innerHTML = `Đã đặt lại. Sẵn sàng gieo <strong style="color:#F5B041;">Hào 1</strong> (0/6 hào).`;
+        document.getElementById('tossBtnLabel').textContent = 'GIEO XU (THỦ CÔNG)';
+      });
+
+      document.getElementById('inputSeri').addEventListener('input', updateSeriPreview);
+      document.getElementById('seriAddHour').addEventListener('change', updateSeriPreview);
+      document.getElementById('btnApplySeri').addEventListener('click', () => {
+        const res = updateSeriPreview();
+        if (!res) { showToast('Vui lòng nhập ít nhất 2 chữ số seri tiền.'); return; }
+        currentMethod = 'Seri tiền';
+        applyFromTrigrams(res.upNum, res.lowNum, res.movNum);
+        showToast('Đã lập quẻ theo Seri tiền.');
+      });
+
+      document.getElementById('inputNum1').addEventListener('input', updateNumPreview);
+      document.getElementById('inputNum2').addEventListener('input', updateNumPreview);
+      document.getElementById('inputNum3').addEventListener('input', updateNumPreview);
+      document.getElementById('numAddHour').addEventListener('change', updateNumPreview);
+      document.getElementById('btnRandomNum').addEventListener('click', () => {
+        document.getElementById('inputNum1').value = Math.floor(Math.random() * 99) + 1;
+        document.getElementById('inputNum2').value = Math.floor(Math.random() * 99) + 1;
+        document.getElementById('inputNum3').value = Math.floor(Math.random() * 99) + 1;
+        updateNumPreview();
+      });
+      document.getElementById('btnApplyNum').addEventListener('click', () => {
+        const res = updateNumPreview();
+        if (!res) { showToast('Vui lòng nhập đủ Số 1 và Số 2.'); return; }
+        currentMethod = 'Chọn số';
+        applyFromTrigrams(res.upNum, res.lowNum, res.movNum);
+        showToast('Đã lập quẻ theo Chọn số.');
+      });
+
+      document.getElementById('inputPhone').addEventListener('input', updatePhonePreview);
+      document.getElementById('phoneSplit').addEventListener('change', updatePhonePreview);
+      document.getElementById('phoneAddHour').addEventListener('change', updatePhonePreview);
+      document.getElementById('btnApplyPhone').addEventListener('click', () => {
+        const res = updatePhonePreview();
+        if (!res) { showToast('Vui lòng nhập đủ 10 chữ số điện thoại.'); return; }
+        currentMethod = 'SĐT 10 số';
+        applyFromTrigrams(res.upNum, res.lowNum, res.movNum);
+        showToast(`Đã lập quẻ theo SĐT ${res.formatted}.`);
+      });
+
+      document.getElementById('inputFullName').addEventListener('input', updateNamePreview);
+      document.getElementById('nameMode').addEventListener('change', updateNamePreview);
+      document.getElementById('nameSplit').addEventListener('change', updateNamePreview);
+      document.getElementById('nameAddHour').addEventListener('change', updateNamePreview);
+      document.getElementById('btnApplyName').addEventListener('click', () => {
+        const res = updateNamePreview();
+        if (!res) { showToast('Vui lòng nhập tối thiểu Họ và Tên (2 tiếng trở lên).'); return; }
+        currentMethod = 'Họ & Tên';
+        applyFromTrigrams(res.upNum, res.lowNum, res.movNum);
+        showToast(`Đã lập quẻ theo Họ & Tên: ${res.fullName}.`);
+      });
+
+      document.getElementById('btnCastHex').addEventListener('click', () => {
+        updateChart(true);
+        saveHistory();
+        showToast('Đã lập quẻ và lưu vào lịch sử!');
+      });
+      document.getElementById('btnCastMaiHua').addEventListener('click', () => {
+        setActiveMethodTab('maihua', true);
+        saveHistory();
+        showToast('Đã lập quẻ Mai Hoa và lưu vào lịch sử!');
+      });
+
+      document.getElementById('parchmentCard').addEventListener('contextmenu', async (event) => {
+        event.preventDefault();
+        if (!lastResult) {
+          showToast('Hãy lập quẻ trước khi sao chép ảnh.');
+          return;
+        }
+        try {
+          const canvas = await renderToCanvas(lastResult);
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          if (!blob) throw new Error('Không tạo được ảnh PNG');
+          if (!navigator.clipboard || !window.ClipboardItem) {
+            throw new Error('Trình duyệt không hỗ trợ sao chép ảnh');
+          }
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showToast('Đã sao chép ảnh quẻ! Bạn có thể dán bằng Ctrl+V.');
+        } catch (err) {
+          showToast('Không sao chép được ảnh. Hãy dùng nút SAO CHÉP ẢNH bên dưới.');
+        }
+      });
+
+      function stripHtmlTags(html) {
+        return String(html || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+      }
+
+      function formatHexagramText(res) {
+        const lines = [];
+        const sep = '────────────────────────';
+        const title = res.isMaiHoa ? 'XUYÊN SƠN DỊCH HỌC SỸ • MAI HOA DỊCH SỐ' : 'XUYÊN SƠN DỊCH HỌC SỸ • LẬP QUẺ LỤC HÀO';
+        lines.push(title);
+        lines.push(sep);
+        lines.push(`Ngày giờ: ${res.cal.solarStr} (Âm lịch: ${res.cal.lunarStr})`);
+        lines.push(`Phương pháp: ${res.isMaiHoa ? 'Mai Hoa Dịch Số' : 'Lục hào - ' + (res.methodDisplay || res.methodName)}`);
+        if (res.question) lines.push(`Câu hỏi: ${res.question}`);
+        lines.push(`Tứ trụ: Năm ${res.cal.yearLabel} | Tháng ${res.cal.monthLabel} | Ngày ${res.cal.dayLabel} | Giờ ${res.cal.hourLabel}`);
+        lines.push(`Tiết khí: ${res.cal.tietKhi} | Tuần Không: ${res.cal.tkNames}`);
+        lines.push('');
+
+        if (res.isMaiHoa) {
+          const fmtMH = (lbl, name, info, upN, lowN) => {
+            const pal = [info.palaceText, info.type, info.isXung ? 'Lục Xung' : '', info.isHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
+            lines.push(`${lbl}: ${name} (${pal})`);
+            lines.push(`  Tượng: ${info.tuong.text}`);
+            lines.push(`  Thượng: ${TRIGRAMS[info.up].name} (${TRIGRAMS[info.up].tuong} • ${upN}) • Hạ: ${TRIGRAMS[info.low].name} (${TRIGRAMS[info.low].tuong} • ${lowN})`);
+          };
+          fmtMH('QUẺ CHỦ', res.mainName, res.mainInfo, res.mainUpNum, res.mainLowNum);
+          fmtMH('QUẺ HỖ', res.nuclearName, res.nuclearInfo, res.nucUpNum, res.nucLowNum);
+          fmtMH('QUẺ BIẾN', res.changedName, res.changedInfo, res.changedUpNum, res.changedLowNum);
+          lines.push(`Hào động: Hào ${res.movingLine}`);
+        } else {
+          const mainExtra = [res.mainPalace, res.mainType, res.mainXung ? 'Lục Xung' : '', res.mainHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
+          lines.push(`QUẺ CHỦ: ${res.mainName} (${mainExtra})`);
+          lines.push(`  Tượng: ${res.mainTuong.text}`);
+          lines.push(`  ${res.mainTuong.trigramPair}`);
+          const statusTxt = res.ngamBadge ? res.ngamBadge.text : (res.hasMoving ? 'Không phản/phục ngâm' : 'Quẻ tĩnh');
+          lines.push(`Trạng thái: ${statusTxt}`);
+          if (res.hasMoving && res.changedTuong) {
+            const cExtra = [res.changedPalace, res.changedType, res.changedXung ? 'Lục Xung' : '', res.changedHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
+            lines.push(`QUẺ BIẾN: ${res.changedName} (${cExtra})`);
+            lines.push(`  Tượng: ${res.changedTuong.text}`);
+            lines.push(`  ${res.changedTuong.trigramPair}`);
+          } else {
+            lines.push('QUẺ BIẾN: QUẺ TĨNH (Không biến)');
+          }
+        }
+
+        lines.push('');
+        lines.push('CHI TIẾT 6 HÀO (từ Hào 6 xuống Hào 1):');
+        for (let i = 5; i >= 0; i--) {
+          const r = res.rows[i];
+          const lineType = r.isMoving
+            ? (r.isYang ? 'Dương động (O)' : 'Âm động (X)')
+            : (r.isYang ? 'Dương' : 'Âm');
+          const tuStr = r.tu ? ` [${r.tu}]` : '';
+          const tkMainStr = r.tkMain === 'K' ? ' (TK)' : '';
+          const phucStr = r.phucInfo.isHidden
+            ? ` | Phục ẩn: ${r.phucInfo.chi}-${r.phucInfo.el}${r.phucInfo.isTK ? ' (TK)' : ''}`
+            : '';
+          let changedStr = '';
+          if (res.hasMoving) {
+            const cTag = r.isLinePhanNgam ? ' [PN]' : (r.isLinePhucNgam ? ' [PHỤC]' : '');
+            const cTuStr = r.cTu ? ` [${r.cTu}]` : '';
+            const cTkStr = r.tkChanged === 'K' ? ' (TK)' : '';
+            changedStr = ` -> Biến: ${r.cLucThan} ${r.cCanChi}${cTag}${cTkStr}${cTuStr}`;
+          }
+          lines.push(`- Hào ${r.lineNum} (${lineType})${tuStr}: ${r.lucThan} ${r.canChi}${tkMainStr}${phucStr}${changedStr} | ${r.lucThu} | TS Ngày: ${r.tsNgay}, TS Tháng: ${r.tsThang}`);
+        }
+
+        if (res.movingNotes && res.movingNotes.length) {
+          lines.push('');
+          lines.push('BIẾN HÓA HÀO ĐỘNG:');
+          res.movingNotes.forEach(n => lines.push(`- ${stripHtmlTags(n)}`));
+        }
+
+        if (res.phucList && res.phucList.length) {
+          lines.push('');
+          lines.push(`PHỤC THẦN ẨN (Quẻ gốc ${res.rootHexName}):`);
+          res.phucList.forEach(p => {
+            lines.push(`- Hào ${p.lineNum}: ${p.chi}-${p.el}${p.isTK ? ' (TK)' : ''} | Đối ứng: ${p.phiLucThan} ${p.phiCanChi} (${p.phiPhucRel})`);
+          });
+        }
+
+        lines.push('');
+        lines.push('THẦN SÁT:');
+        const satTexts = (res.thanSat || []).map(s => `${s.name}: ${s.value}${(!s.noUngTag && s.hit) ? ' (Ứng)' : ''}`);
+        for (let i = 0; i < satTexts.length; i += 2) {
+          lines.push(`- ${satTexts.slice(i, i + 2).join('  |  ')}`);
+        }
+
+        lines.push(sep);
+        lines.push('Xuyên Sơn Dịch Học Sỹ • Kinh Dịch - Tử Vi - Năng Lượng Số • Zalo: 0933.155.541');
+        return lines.join('\n');
+      }
+
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {}
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      document.getElementById('btnCopyText').addEventListener('click', async () => {
+        if (!lastResult) {
+          showToast('Hãy lập quẻ trước khi sao chép văn bản.');
+          return;
+        }
+        const txt = formatHexagramText(lastResult);
+        const ok = await copyTextToClipboard(txt);
+        if (ok) showToast('Đã sao chép văn bản nội dung quẻ!');
+        else showToast('Không thể sao chép tự động, vui lòng thử lại trên trình duyệt HTTPS.');
+      });
+
+      document.getElementById('btnCopyImage').addEventListener('click', async () => {
+        if (!lastResult) return;
+        try {
+          const canvas = await renderToCanvas(lastResult);
+          canvas.toBlob(async blob => {
+            if (!blob) { showToast('Không thể tạo ảnh lá số.'); return; }
+            try {
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+              showToast('Đã sao chép ảnh PNG 2x vào clipboard!');
+            } catch {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `que-xuyen-son-${lastResult.cal.fileTime}.png`;
+              a.click();
+              URL.revokeObjectURL(url);
+              showToast('Trình duyệt hạn chế sao chép ảnh, đã tự động tải ảnh PNG về!');
+            }
+          }, 'image/png');
+        } catch {
+          showToast('Có lỗi khi tạo ảnh PNG.');
+        }
+      });
+
+      document.getElementById('btnDownloadImage').addEventListener('click', async () => {
+        if (!lastResult) return;
+        try {
+          const canvas = await renderToCanvas(lastResult);
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = `que-xuyen-son-${lastResult.cal.fileTime}.png`;
+          a.click();
+          showToast('Đã tải ảnh PNG sắc nét!');
+        } catch {
+          showToast('Có lỗi khi xuất ảnh PNG.');
+        }
+      });
+
+      const logoInput = document.getElementById('logoFileInput');
+      document.getElementById('btnUploadLogo').addEventListener('click', () => logoInput.click());
+      logoInput.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) / 2;
+            const sy = (img.height - side) / 2;
+            const c = document.createElement('canvas');
+            c.width = 400; c.height = 400;
+            const ctx = c.getContext('2d');
+            ctx.beginPath(); ctx.arc(200, 200, 200, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, 400, 400);
+            customLogo = c.toDataURL('image/png');
+            try { localStorage.setItem(LS_KEYS.logo, customLogo); } catch {}
+            renderLogos();
+            showToast('Đã cập nhật logo tròn riêng của bạn!');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+      document.getElementById('btnRestoreLogo').addEventListener('click', () => {
+        customLogo = '';
+        localStorage.removeItem(LS_KEYS.logo);
+        renderLogos();
+        showToast('Đã khôi phục Logo SVG mặc định.');
+      });
+
+      document.getElementById('btnClearHistory').addEventListener('click', () => {
+        historyList = [];
+        localStorage.removeItem(LS_KEYS.history);
+        window.dispatchEvent(new Event('xs-history-changed'));
+        renderHistory();
+        showToast('Đã xóa toàn bộ lịch sử quẻ.');
+      });
+
+      setNowDatetime();
+      updateMaiHoaTabPreview();
+      renderLogos();
+      renderLinesEditor();
+      renderHistory();
+      renderTestCases();
+      setResultVisible(false);
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</body>
+</html>
