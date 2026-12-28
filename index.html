@@ -1269,7 +1269,6 @@
               <div id="mainHexTuong" class="hex-tuong"></div>
               <div id="mainHexSvg"></div>
               <div id="mainHexMeta" class="hex-meta"></div>
-              <div id="mainHexTrigram" class="hex-trigram-line"></div>
             </div>
 
             <div id="centerStatus" class="center-status"></div>
@@ -1279,7 +1278,6 @@
               <div id="changedHexTuong" class="hex-tuong"></div>
               <div id="changedHexSvg"></div>
               <div id="changedHexMeta" class="hex-meta"></div>
-              <div id="changedHexTrigram" class="hex-trigram-line"></div>
             </div>
           </div>
 
@@ -1292,7 +1290,6 @@
                 <div id="mhMainTuong" class="hex-tuong"></div>
                 <div id="mhMainSvg"></div>
                 <div id="mhMainPalace" class="hex-meta"></div>
-                <div id="mhMainMeta" class="hex-trigram-line"></div>
               </div>
               <div class="mh-hex-box">
                 <div class="mh-hex-label">QUẺ HỖ</div>
@@ -1300,7 +1297,6 @@
                 <div id="mhNuclearTuong" class="hex-tuong"></div>
                 <div id="mhNuclearSvg"></div>
                 <div id="mhNuclearPalace" class="hex-meta"></div>
-                <div id="mhNuclearMeta" class="hex-trigram-line"></div>
               </div>
               <div class="mh-hex-box">
                 <div class="mh-hex-label">QUẺ BIẾN</div>
@@ -1308,7 +1304,6 @@
                 <div id="mhChangedTuong" class="hex-tuong"></div>
                 <div id="mhChangedSvg"></div>
                 <div id="mhChangedPalace" class="hex-meta"></div>
-                <div id="mhChangedMeta" class="hex-trigram-line"></div>
               </div>
             </div>
           </div>
@@ -1520,26 +1515,26 @@
 
       // 64 Vietnamese Hexagram names indexed by [lower][upper]
       const HEX_NAMES = {
-        7: { 7: 'Thuần Càn', 3: 'Trạch Thiên Quải', 5: 'Hỏa Thiên Đại Hữu', 1: 'Lôi Thiên Đại Tráng', 6: 'Phong Thiên Tiểu Súc', 2: 'Thủy Thiên Nhu', 4: 'Sơn Thiên Đại Súc', 0: 'Địa Thiên Thái' },
-        3: { 7: 'Thiên Trạch Lý', 3: 'Thuần Đoài', 5: 'Hỏa Trạch Khuê', 1: 'Lôi Trạch Quy Muội', 6: 'Phong Trạch Trung Phu', 2: 'Thủy Trạch Tiết', 4: 'Sơn Trạch Tổn', 0: 'Địa Trạch Lâm' },
-        5: { 7: 'Thiên Hỏa Đồng Nhân', 3: 'Trạch Hỏa Cách', 5: 'Thuần Ly', 1: 'Lôi Hỏa Phong', 6: 'Phong Hỏa Gia Nhân', 2: 'Thủy Hỏa Ký Tế', 4: 'Sơn Hỏa Bí', 0: 'Địa Hỏa Minh Di' },
-        1: { 7: 'Thiên Lôi Vô Vọng', 3: 'Trạch Lôi Tùy', 5: 'Hỏa Lôi Phệ Hạp', 1: 'Thuần Chấn', 6: 'Phong Lôi Ích', 2: 'Thủy Lôi Truân', 4: 'Sơn Lôi Di', 0: 'Địa Lôi Phục' },
-        6: { 7: 'Thiên Phong Cấu', 3: 'Trạch Phong Đại Quá', 5: 'Hỏa Phong Đỉnh', 1: 'Lôi Phong Hằng', 6: 'Thuần Tốn', 2: 'Thủy Phong Tỉnh', 4: 'Sơn Phong Cổ', 0: 'Địa Phong Thăng' },
-        2: { 7: 'Thiên Thủy Tụng', 3: 'Trạch Thủy Khốn', 5: 'Hỏa Thủy Vị Tế', 1: 'Lôi Thủy Giải', 6: 'Phong Thủy Hoán', 2: 'Thuần Khảm', 4: 'Sơn Thủy Mông', 0: 'Địa Thủy Sư' },
-        4: { 7: 'Thiên Sơn Độn', 3: 'Trạch Sơn Hàm', 5: 'Hỏa Sơn Lữ', 1: 'Lôi Sơn Tiểu Quá', 6: 'Phong Sơn Tiệm', 2: 'Thủy Sơn Kiển', 4: 'Thuần Cấn', 0: 'Địa Sơn Khiêm' },
-        0: { 7: 'Thiên Địa Bĩ', 3: 'Trạch Địa Tụy', 5: 'Hỏa Địa Tấn', 1: 'Lôi Địa Dự', 6: 'Phong Địa Quan', 2: 'Thủy Địa Tỷ', 4: 'Sơn Địa Bác', 0: 'Thuần Khôn' }
+        7: { 7: 'Bát Thuần Càn', 3: 'Trạch Thiên Quải', 5: 'Hỏa Thiên Đại Hữu', 1: 'Lôi Thiên Đại Tráng', 6: 'Phong Thiên Tiểu Súc', 2: 'Thủy Thiên Nhu', 4: 'Sơn Thiên Đại Súc', 0: 'Địa Thiên Thái' },
+        3: { 7: 'Thiên Trạch Lý', 3: 'Bát Thuần Đoài', 5: 'Hỏa Trạch Khuê', 1: 'Lôi Trạch Quy Muội', 6: 'Phong Trạch Trung Phu', 2: 'Thủy Trạch Tiết', 4: 'Sơn Trạch Tổn', 0: 'Địa Trạch Lâm' },
+        5: { 7: 'Thiên Hỏa Đồng Nhân', 3: 'Trạch Hỏa Cách', 5: 'Bát Thuần Ly', 1: 'Lôi Hỏa Phong', 6: 'Phong Hỏa Gia Nhân', 2: 'Thủy Hỏa Ký Tế', 4: 'Sơn Hỏa Bí', 0: 'Địa Hỏa Minh Di' },
+        1: { 7: 'Thiên Lôi Vô Vọng', 3: 'Trạch Lôi Tùy', 5: 'Hỏa Lôi Phệ Hạp', 1: 'Bát Thuần Chấn', 6: 'Phong Lôi Ích', 2: 'Thủy Lôi Truân', 4: 'Sơn Lôi Di', 0: 'Địa Lôi Phục' },
+        6: { 7: 'Thiên Phong Cấu', 3: 'Trạch Phong Đại Quá', 5: 'Hỏa Phong Đỉnh', 1: 'Lôi Phong Hằng', 6: 'Bát Thuần Tốn', 2: 'Thủy Phong Tỉnh', 4: 'Sơn Phong Cổ', 0: 'Địa Phong Thăng' },
+        2: { 7: 'Thiên Thủy Tụng', 3: 'Trạch Thủy Khốn', 5: 'Hỏa Thủy Vị Tế', 1: 'Lôi Thủy Giải', 6: 'Phong Thủy Hoán', 2: 'Bát Thuần Khảm', 4: 'Sơn Thủy Mông', 0: 'Địa Thủy Sư' },
+        4: { 7: 'Thiên Sơn Độn', 3: 'Trạch Sơn Hàm', 5: 'Hỏa Sơn Lữ', 1: 'Lôi Sơn Tiểu Quá', 6: 'Phong Sơn Tiệm', 2: 'Thủy Sơn Kiển', 4: 'Bát Thuần Cấn', 0: 'Địa Sơn Khiêm' },
+        0: { 7: 'Thiên Địa Bĩ', 3: 'Trạch Địa Tụy', 5: 'Hỏa Địa Tấn', 1: 'Lôi Địa Dự', 6: 'Phong Địa Quán', 2: 'Thủy Địa Tỷ', 4: 'Sơn Địa Bác', 0: 'Bát Thuần Khôn' }
       };
 
-      // Tên tượng quẻ 64 quẻ theo [lower][upper] (tượng thiên nhiên + nghĩa cốt lõi Chu Dịch)
+      // Danh hiệu tượng quẻ 64 quẻ theo [lower][upper]
       const HEX_TUONG_MEANING = {
-        7: { 7: 'Cương kiện', 3: 'Quyết đoán trừ bỏ', 5: 'Sở hữu lớn', 1: 'Cường thịnh lớn mạnh', 6: 'Tích tụ nhỏ', 2: 'Chờ đợi thời cơ', 4: 'Tích tụ lớn', 0: 'Giao hòa hanh thông' },
-        3: { 7: 'Lễ nghĩa thận trọng', 3: 'Vui vẻ hòa duyệt', 5: 'Bất hòa trái chiều', 1: 'Gái về nhà chồng', 6: 'Trung tín chân thành', 2: 'Tiết chế chừng mực', 4: 'Bớt dưới thêm trên', 0: 'Bao quát tiến lên' },
-        5: { 7: 'Đồng tâm hợp lực', 3: 'Cải cách đổi mới', 5: 'Sáng tỏ bám tựa', 1: 'Phong phú rực rỡ', 6: 'Tề gia đạo nhà', 2: 'Đã thành việc lớn', 4: 'Trang sức văn vẻ', 0: 'Ánh sáng bị che' },
-        1: { 7: 'Chân thực không càn', 3: 'Tùy thuận theo thời', 5: 'Cắn hợp xét xử', 1: 'Chấn động cảnh tỉnh', 6: 'Bổ ích tăng trưởng', 2: 'Gian nan khởi đầu', 4: 'Nuôi dưỡng cẩn trọng', 0: 'Phục hồi quay lại' },
-        6: { 7: 'Gặp gỡ bất ngờ', 3: 'Thái quá vượt mức', 5: 'Đỉnh vạc vững vàng', 1: 'Bền bỉ lâu dài', 6: 'Thấm nhuần mềm dẻo', 2: 'Giếng nước nuôi đời', 4: 'Chỉnh đốn hư hại', 0: 'Tiến lên vươn cao' },
-        2: { 7: 'Tranh chấp kiện tụng', 3: 'Khốn cùng thử thách', 5: 'Chưa thành chờ dịp', 1: 'Giải tỏa cởi bỏ', 6: 'Tan rã ly tán', 2: 'Hiểm trở trùng trùng', 4: 'Khai mở u tối', 0: 'Xuất quân kỷ luật' },
-        4: { 7: 'Lui tránh giữ mình', 3: 'Cảm ứng giao hòa', 5: 'Lữ khách tạm cư', 1: 'Vượt quá chút ít', 6: 'Tiến dần từng bước', 2: 'Khó khăn cản trở', 4: 'Dừng lại tĩnh tại', 0: 'Khiêm nhường' },
-        0: { 7: 'Bế tắc cách trở', 3: 'Tụ họp sum vầy', 5: 'Tiến lên sáng tỏ', 1: 'Vui vẻ dự bị', 6: 'Quan sát chiêm nghiệm', 2: 'Gắn kết thân cận', 4: 'Bào mòn rơi rụng', 0: 'Nhu thuận bao dung' }
+        7: { 7: 'Khốn Long Đắc Thủy', 3: 'Ngũ Dương Trừ Nhất Âm', 5: 'Nhật Chiếu Thiên Môn', 1: 'Mãnh Hổ Xuất Sơn', 6: 'Vân Che Nhật Nguyệt', 2: 'Minh Châu Xuất Hải', 4: 'Long Ngọa Cao Sơn', 0: 'Tam Dương Khai Thái' },
+        3: { 7: 'Như Lý Bạc Băng', 3: 'Kim Ngọc Mãn Đường', 5: 'Nhị Nữ Tranh Đường', 1: 'Thiếu Nữ Xuất Giá', 6: 'Thành Tâm Cảm Ứng', 2: 'Tiết Chế Hữu Độ', 4: 'Trừ Hư Tăng Thực', 0: 'Minh Chủ Lâm Dân' },
+        5: { 7: 'Đồng Tâm Hiệp Lực', 3: 'Phượng Hoàng Niết Bàn', 5: 'Song Phượng Triều Dương', 1: 'Nhật Trung Thiên Chiếu', 6: 'Gia Đạo Hưng Long', 2: 'Thủy Hỏa Tương Giao', 4: 'Cẩm Y Hoa Sắc', 0: 'Minh Châu Ám Tàng' },
+        1: { 7: 'Thiên Lôi Vô Tư', 3: 'Thuận Thời Tùy Thế', 5: 'Kim Đao Trảm Cốt', 1: 'Kinh Lôi Động Địa', 6: 'Xuân Phong Hóa Vũ', 2: 'Loạn Ti Vô Đầu', 4: 'Linh Quy Đắc Thực', 0: 'Nhất Dương Lai Phục' },
+        6: { 7: 'Phong Vân Tế Hội', 3: 'Độc Mộc Kình Thiên', 5: 'Tam Công Định Quốc', 1: 'Tùng Bách Trường Thanh', 6: 'Xuân Phong Nhập Hộ', 2: 'Cổ Tỉnh Cam Tuyền', 4: 'Trừ Cũ Khai Tân', 0: 'Bộ Bộ Cao Thăng' },
+        2: { 7: 'Nhị Nhân Tranh Lộ', 3: 'Khốn Long Thất Thế', 5: 'Hỏa Thủy Bất Giao', 1: 'Băng Tiêu Tuyết Tán', 6: 'Phong Hành Thủy Tán', 2: 'Song Long Nhập Thủy', 4: 'Đồng Tử Cầu Sư', 0: 'Đại Tướng Xuất Chinh' },
+        4: { 7: 'Kim Thiền Thoát Xác', 3: 'Thiếu Nam Thiếu Nữ', 5: 'Tha Hương Lữ Khách', 1: 'Phi Điểu Di Chi Âm', 6: 'Hồng Nhạn Lai Nghi', 2: 'Hàn Giang Độc Bộ', 4: 'Sơn Cao Bất Động', 0: 'Sơn Tàng Ngọc Bảo' },
+        0: { 7: 'Tiểu Nhân Đắc Chí', 3: 'Quần Anh Tụ Hội', 5: 'Nhật Xuất Phù Tang', 1: 'Xuân Lôi Kinh Trập', 6: 'Đăng Cao Viễn Vọng', 2: 'Chúng Nhân Tương Hội', 4: 'Cao Lâu Tước Cước', 0: 'Ngạ Hổ Đắc Thực' }
       };
 
       function getHexTuong(low, up) {
@@ -1551,7 +1546,7 @@
         return {
           image,
           meaning,
-          text: meaning ? `${image} • ${meaning}` : image,
+          text: meaning || image,
           trigramPair
         };
       }
@@ -1608,12 +1603,12 @@
           lines: [{ yang: 0, moving: 0 }, { yang: 1, moving: 1 }, { yang: 1, moving: 1 }, { yang: 0, moving: 0 }, { yang: 0, moving: 1 }, { yang: 0, moving: 1 }]
         },
         {
-          label: '5. Thuần Càn (H2, H3 động) → Thiên Lôi Vô Vọng',
+          label: '5. Bát Thuần Càn (H2, H3 động) → Thiên Lôi Vô Vọng',
           expected: 'NỘI QUÁI PHỤC NGÂM (Càn ↔ Chấn)',
           lines: [{ yang: 1, moving: 0 }, { yang: 1, moving: 1 }, { yang: 1, moving: 1 }, { yang: 1, moving: 0 }, { yang: 1, moving: 0 }, { yang: 1, moving: 0 }]
         },
         {
-          label: '6. Thuần Càn (H2,H3,H5,H6 động) → Thuần Chấn',
+          label: '6. Bát Thuần Càn (H2,H3,H5,H6 động) → Bát Thuần Chấn',
           expected: 'TOÀN QUẺ PHỤC NGÂM',
           lines: [{ yang: 1, moving: 0 }, { yang: 1, moving: 1 }, { yang: 1, moving: 1 }, { yang: 1, moving: 0 }, { yang: 1, moving: 1 }, { yang: 1, moving: 1 }]
         }
@@ -2439,10 +2434,9 @@
         const mvFlagsMH = mainLines.map(l => l.moving);
         const put = (prefix, hex, lines, lowN, upN, mvFlags = [], showMarker = false) => {
           document.getElementById(prefix+'Name').textContent = hex.name.toUpperCase();
-          document.getElementById(prefix+'Tuong').textContent = `Tượng: ${hex.tuong.text}`;
+          document.getElementById(prefix+'Tuong').textContent = hex.tuong.text;
           document.getElementById(prefix+'Svg').innerHTML = buildHexSvg(lines, mvFlags, showMarker);
           document.getElementById(prefix+'Palace').innerHTML = renderMetaBadges(hex.palaceText, hex.type, hex.isXung, hex.isHop);
-          document.getElementById(prefix+'Meta').textContent = `Thượng: ${TRIGRAMS[hex.up].name} (${TRIGRAMS[hex.up].tuong} • ${upN}) • Hạ: ${TRIGRAMS[hex.low].name} (${TRIGRAMS[hex.low].tuong} • ${lowN})`;
         };
         put('mhMain', main, mainLines, mainLowNum, mainUpNum, mvFlagsMH, true);
         put('mhNuclear', nuclear, nuclearLines, nucLowNum, nucUpNum, [], false);
@@ -2564,26 +2558,23 @@
 
         const mvFlags = res.mainLines.map(l => l.moving);
         document.getElementById('mainHexName').textContent = res.mainName;
-        document.getElementById('mainHexTuong').textContent = `Tượng: ${res.mainTuong.text}`;
+        document.getElementById('mainHexTuong').textContent = res.mainTuong.text;
         document.getElementById('mainHexSvg').innerHTML = buildHexSvg(res.mainLines, mvFlags);
         document.getElementById('mainHexMeta').innerHTML = renderMetaBadges(res.mainPalace, res.mainType, res.mainXung, res.mainHop);
-        document.getElementById('mainHexTrigram').textContent = res.mainTuong.trigramPair;
 
         const changedCol = document.getElementById('changedHexCol');
         if (res.hasMoving && res.changedTuong) {
           changedCol.style.opacity = '1';
           document.getElementById('changedHexName').textContent = res.changedName;
-          document.getElementById('changedHexTuong').textContent = `Tượng: ${res.changedTuong.text}`;
+          document.getElementById('changedHexTuong').textContent = res.changedTuong.text;
           document.getElementById('changedHexSvg').innerHTML = buildHexSvg(res.changedLines, mvFlags, false);
           document.getElementById('changedHexMeta').innerHTML = renderMetaBadges(res.changedPalace, res.changedType, res.changedXung, res.changedHop);
-          document.getElementById('changedHexTrigram').textContent = res.changedTuong.trigramPair;
         } else {
           changedCol.style.opacity = '0.5';
           document.getElementById('changedHexName').textContent = 'QUẺ TĨNH';
           document.getElementById('changedHexTuong').textContent = '';
           document.getElementById('changedHexSvg').innerHTML = `<div style="height:84px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#7D7263;font-style:italic;">Không biến</div>`;
           document.getElementById('changedHexMeta').innerHTML = '';
-          document.getElementById('changedHexTrigram').textContent = '';
         }
 
         const centerEl = document.getElementById('centerStatus');
@@ -2840,6 +2831,7 @@
 
         const hdrEndY = 196;
         const topShift = hdrEndY - 138;
+        const hexOffY = topShift + 10; // căn giữa lại sau khi bỏ dòng Thượng/Hạ
         const midLineY = 494 + topShift;
         const tableHeadingY = 526 + topShift;
         const tableTopY = tableHeadingY + 18;
@@ -2949,11 +2941,11 @@
           sets.forEach((q, i) => {
             const cx = centers[i];
             ctx.textAlign = 'center';
-            ctx.fillStyle = red; ctx.font = '800 20px "Be Vietnam Pro", sans-serif'; ctx.fillText(q.title, cx, 174 + topShift);
-            ctx.fillStyle = ink; ctx.font = '800 22px "Be Vietnam Pro", sans-serif'; ctx.fillText(q.name, cx, 206 + topShift, 310);
-            ctx.fillStyle = '#666666'; ctx.font = 'italic 700 14px "Be Vietnam Pro", sans-serif'; ctx.fillText(`Tượng: ${q.info.tuong.text}`, cx, 230 + topShift, 310);
+            ctx.fillStyle = red; ctx.font = '800 20px "Be Vietnam Pro", sans-serif'; ctx.fillText(q.title, cx, 174 + hexOffY);
+            ctx.fillStyle = ink; ctx.font = '800 22px "Be Vietnam Pro", sans-serif'; ctx.fillText(q.name, cx, 206 + hexOffY, 310);
+            ctx.fillStyle = '#666666'; ctx.font = 'italic 700 14px "Be Vietnam Pro", sans-serif'; ctx.fillText(q.info.tuong.text, cx, 230 + hexOffY, 310);
             for (let j = 5; j >= 0; j--) {
-              const yy = 244 + topShift + (5 - j) * 31, bw = 118;
+              const yy = 244 + hexOffY + (5 - j) * 31, bw = 118;
               const isMvLine = (i === 0 || i === 2) && Boolean(res.mainLines[j].moving);
               ctx.fillStyle = isMvLine ? '#D61F1F' : '#1E59A7';
               if (q.lines[j].yang) ctx.fillRect(cx - bw / 2, yy, bw, 17);
@@ -2966,9 +2958,7 @@
               }
             }
             const palLine = [q.info.palaceText, q.info.type, q.info.isXung ? 'Lục Xung' : '', q.info.isHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
-            ctx.fillStyle = red; ctx.font = '800 14.5px "Be Vietnam Pro", sans-serif'; ctx.fillText(palLine, cx, 448 + topShift, 310);
-            const triLine = `Thượng: ${TRIGRAMS[q.info.up].name} (${TRIGRAMS[q.info.up].tuong} • ${q.upN}) • Hạ: ${TRIGRAMS[q.info.low].name} (${TRIGRAMS[q.info.low].tuong} • ${q.lowN})`;
-            ctx.fillStyle = muted; ctx.font = '700 13px "Be Vietnam Pro", sans-serif'; ctx.fillText(triLine, cx, 472 + topShift, 315);
+            ctx.fillStyle = red; ctx.font = '800 14.5px "Be Vietnam Pro", sans-serif'; ctx.fillText(palLine, cx, 448 + hexOffY, 310);
           });
 
           ctx.strokeStyle = line;
@@ -3024,7 +3014,7 @@
         const drawBars = (cx, lines, showMarker = true) => {
           const bw = 118, bh = 17, step = 31;
           for (let i = 5; i >= 0; i--) {
-            const yy = 244 + topShift + (5 - i) * step;
+            const yy = 244 + hexOffY + (5 - i) * step;
             const mv = Boolean(mvFlags[i]);
             ctx.fillStyle = mv ? '#D61F1F' : '#1E59A7';
             if (lines[i].yang) {
@@ -3046,23 +3036,20 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = red;
         ctx.font = '800 20px "Be Vietnam Pro", sans-serif';
-        ctx.fillText('QUẺ CHỦ', cLeft, 174 + topShift);
+        ctx.fillText('QUẺ CHỦ', cLeft, 174 + hexOffY);
         ctx.fillStyle = ink;
         ctx.font = '800 22px "Be Vietnam Pro", sans-serif';
-        ctx.fillText(res.mainName, cLeft, 206 + topShift, 340);
+        ctx.fillText(res.mainName, cLeft, 206 + hexOffY, 340);
         ctx.fillStyle = '#666666';
         ctx.font = 'italic 700 14px "Be Vietnam Pro", sans-serif';
-        ctx.fillText(`Tượng: ${res.mainTuong.text}`, cLeft, 230 + topShift, 350);
+        ctx.fillText(res.mainTuong.text, cLeft, 230 + hexOffY, 350);
         drawBars(cLeft, res.mainLines, true);
         ctx.fillStyle = red;
         ctx.font = '800 14.5px "Be Vietnam Pro", sans-serif';
         const mainExtra = [res.mainPalace, res.mainType, res.mainXung ? 'Lục Xung' : '', res.mainHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
-        ctx.fillText(mainExtra, cLeft, 448 + topShift, 350);
-        ctx.fillStyle = muted;
-        ctx.font = '700 13px "Be Vietnam Pro", sans-serif';
-        ctx.fillText(res.mainTuong.trigramPair, cLeft, 472 + topShift, 350);
+        ctx.fillText(mainExtra, cLeft, 448 + hexOffY, 350);
 
-        const hexCenterY = 244 + topShift + (5 * 31 + 17) / 2;
+        const hexCenterY = 244 + hexOffY + (5 * 31 + 17) / 2;
         if (res.ngamBadge) {
           ctx.fillStyle = res.ngamBadge.cls === 'phan' ? '#FDEDEC' : (res.ngamBadge.cls === 'phuc' ? '#FEF5E7' : '#F4ECF7');
           ctx.strokeStyle = res.ngamBadge.cls === 'phan' ? '#C0392B' : (res.ngamBadge.cls === 'phuc' ? '#D68910' : '#8E44AD');
@@ -3084,21 +3071,18 @@
         if (res.hasMoving && res.changedTuong) {
           ctx.fillStyle = red;
           ctx.font = '800 20px "Be Vietnam Pro", sans-serif';
-          ctx.fillText('QUẺ BIẾN', cRight, 174 + topShift);
+          ctx.fillText('QUẺ BIẾN', cRight, 174 + hexOffY);
           ctx.fillStyle = ink;
           ctx.font = '800 22px "Be Vietnam Pro", sans-serif';
-          ctx.fillText(res.changedName, cRight, 206 + topShift, 340);
+          ctx.fillText(res.changedName, cRight, 206 + hexOffY, 340);
           ctx.fillStyle = '#666666';
           ctx.font = 'italic 700 14px "Be Vietnam Pro", sans-serif';
-          ctx.fillText(`Tượng: ${res.changedTuong.text}`, cRight, 230 + topShift, 350);
+          ctx.fillText(res.changedTuong.text, cRight, 230 + hexOffY, 350);
           drawBars(cRight, res.changedLines, false);
           ctx.fillStyle = red;
           ctx.font = '800 14.5px "Be Vietnam Pro", sans-serif';
           const cExtra = [res.changedPalace, res.changedType, res.changedXung ? 'Lục Xung' : '', res.changedHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
-          ctx.fillText(cExtra, cRight, 448 + topShift, 350);
-          ctx.fillStyle = muted;
-          ctx.font = '700 13px "Be Vietnam Pro", sans-serif';
-          ctx.fillText(res.changedTuong.trigramPair, cRight, 472 + topShift, 350);
+          ctx.fillText(cExtra, cRight, 448 + hexOffY, 350);
         } else {
           ctx.fillStyle = '#7D7263';
           ctx.font = '800 22px "Be Vietnam Pro", sans-serif';
@@ -3679,28 +3663,25 @@
         lines.push('');
 
         if (res.isMaiHoa) {
-          const fmtMH = (lbl, name, info, upN, lowN) => {
+          const fmtMH = (lbl, name, info) => {
             const pal = [info.palaceText, info.type, info.isXung ? 'Lục Xung' : '', info.isHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
             lines.push(`${lbl}: ${name} (${pal})`);
-            lines.push(`  Tượng: ${info.tuong.text}`);
-            lines.push(`  Thượng: ${TRIGRAMS[info.up].name} (${TRIGRAMS[info.up].tuong} • ${upN}) • Hạ: ${TRIGRAMS[info.low].name} (${TRIGRAMS[info.low].tuong} • ${lowN})`);
+            lines.push(`  ${info.tuong.text}`);
           };
-          fmtMH('QUẺ CHỦ', res.mainName, res.mainInfo, res.mainUpNum, res.mainLowNum);
-          fmtMH('QUẺ HỖ', res.nuclearName, res.nuclearInfo, res.nucUpNum, res.nucLowNum);
-          fmtMH('QUẺ BIẾN', res.changedName, res.changedInfo, res.changedUpNum, res.changedLowNum);
+          fmtMH('QUẺ CHỦ', res.mainName, res.mainInfo);
+          fmtMH('QUẺ HỖ', res.nuclearName, res.nuclearInfo);
+          fmtMH('QUẺ BIẾN', res.changedName, res.changedInfo);
           lines.push(`Hào động: Hào ${res.movingLine}`);
         } else {
           const mainExtra = [res.mainPalace, res.mainType, res.mainXung ? 'Lục Xung' : '', res.mainHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
           lines.push(`QUẺ CHỦ: ${res.mainName} (${mainExtra})`);
-          lines.push(`  Tượng: ${res.mainTuong.text}`);
-          lines.push(`  ${res.mainTuong.trigramPair}`);
+          lines.push(`  ${res.mainTuong.text}`);
           const statusTxt = res.ngamBadge ? res.ngamBadge.text : (res.hasMoving ? 'Không phản/phục ngâm' : 'Quẻ tĩnh');
           lines.push(`Trạng thái: ${statusTxt}`);
           if (res.hasMoving && res.changedTuong) {
             const cExtra = [res.changedPalace, res.changedType, res.changedXung ? 'Lục Xung' : '', res.changedHop ? 'Lục Hợp' : ''].filter(Boolean).join(' • ');
             lines.push(`QUẺ BIẾN: ${res.changedName} (${cExtra})`);
-            lines.push(`  Tượng: ${res.changedTuong.text}`);
-            lines.push(`  ${res.changedTuong.trigramPair}`);
+            lines.push(`  ${res.changedTuong.text}`);
           } else {
             lines.push('QUẺ BIẾN: QUẺ TĨNH (Không biến)');
           }
